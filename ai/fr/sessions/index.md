@@ -6,9 +6,11 @@ layout: admin-manual
 
 Une **session de passage** est une fenêtre temporelle (date et heure de début, date et heure de fin) pendant laquelle vos candidats peuvent démarrer leur test. C'est l'outil principal pour **encadrer** un test : surveillé en présentiel, planifié sur un créneau précis, ou simplement protégé par un code partagé le jour J.
 
+Accédez à cette page via le menu **Paramètres → Sessions de passage**.
+
 ![Page principale "Gestion des sessions"](img/01-liste-sessions.png)
 
-La page **Gestion des sessions de passage** liste toutes les sessions définies sur votre compte. Chaque ligne indique l'**identifiant**, le **nom**, la **date de début**, la **date de fin** et le **code de session** (s'il existe). Si la surveillance en direct est disponible sur votre compte, une colonne **Surveillance en direct** signale par une icône caméra les sessions surveillées en direct. Une pastille **En pause** à côté du nom indique une session [mise en pause](#mettre-en-pause-une-session). En bout de ligne, des boutons permettent de modifier la session, de [voir ses candidats](#candidats-de-la-session), de la mettre en pause, d'établir son [procès-verbal](#proces-verbal) et de la supprimer, selon l'état de la session et vos privilèges.
+La page **Gestion des sessions de passage** liste toutes les sessions définies sur votre compte. Chaque ligne indique l'**identifiant**, le **nom**, la **date de début**, la **date de fin** et le **code de session** (s'il existe). Si la surveillance en direct est disponible sur votre compte et que vous êtes autorisé à voir toutes les sessions surveillées en direct, une colonne **Surveillance en direct** signale par une icône caméra les sessions surveillées en direct. Une pastille **En pause** à côté du nom indique une session [mise en pause](#mettre-en-pause-une-session). En bout de ligne, des boutons permettent de modifier la session, de [voir ses candidats](#candidats-de-la-session), de la mettre en pause, d'établir son [procès-verbal](#proces-verbal) et de la supprimer, selon l'état de la session et vos privilèges.
 
 > 💡 **Affichage par défaut** — La plateforme affiche par défaut les sessions **en cours** et celles **terminées il y a moins de 3 mois**. Les sessions plus anciennes restent dans la base mais sont masquées de la liste. Les options d'affichage en bas du panneau de filtres permettent d'inclure les sessions plus anciennes ou de masquer les sessions passées.
 
@@ -24,6 +26,8 @@ Vous pouvez aussi **affecter un groupe entier** à une session en une seule acti
 
 > 💡 **Sans session** — Une inscription **sans session** signifie que le candidat peut démarrer son test à tout moment dès qu'il a reçu son invitation. Les sessions ne sont donc utiles que si vous voulez **encadrer** le passage dans le temps.
 
+> ⚠️ **Session obligatoire** — Sur certains comptes, tout test doit être rattaché à une session : une inscription sans session y est refusée avec le message *« Le test doit nécessairement être associé à une session »*.
+
 
 ## Créer une session {#creer-une-session}
 
@@ -38,8 +42,8 @@ Vous pouvez aussi **affecter un groupe entier** à une session en une seule acti
     - **Description** — libellé qui apparaîtra dans la liste (colonne *Nom de session*) et dans le formulaire d'inscription d'un candidat. Choisissez un nom parlant (« Promotion 2026 — session du 14/03 »).
     - **Code de session** (facultatif) — mot de passe que les candidats devront saisir pour démarrer leur test. À communiquer **uniquement le jour de la session**. Le bouton de régénération à droite du champ propose un code aléatoire.
     - **Date de début** et **Date de fin** — fenêtre pendant laquelle les tests rattachés à cette session pourront être démarrés. Saisissez le format `JJ/MM/AA HH:MM`.
-    - **Surveillance en direct** (commutateur, facultatif) — n'apparaît que si votre compte utilise la surveillance à distance Isograd. Activez-le pour que les surveillants puissent suivre **en temps réel** la caméra et l'écran des candidats de la session (voir [Surveillance en direct](/ai/fr/proctoring/#surveillance-en-direct)). Le champ **Profil de surveillance** (obligatoire) apparaît alors : choisissez un profil de surveillance à distance Isograd **avec enregistrement vidéo**. Ce profil est **imposé à tous les tests** inscrits sur la session.
-    - **Surveillants** (facultatif) — les administrateurs du compte disposant du privilège *Surveiller en direct les sessions de passage* qui encadrent la session. Une fois la session terminée, ils en génèrent et signent le [procès-verbal](#proces-verbal) ; si la session est surveillée en direct, ils suivent aussi les candidats en temps réel. Ce champ est proposé pour toute session, surveillée en direct ou non.
+    - **Surveillance en direct** (commutateur, facultatif) — n'apparaît que si votre compte utilise la surveillance à distance Isograd et si vous êtes autorisé à voir toutes les sessions surveillées en direct. Activez-le pour que les surveillants puissent suivre **en temps réel** la caméra et l'écran des candidats de la session (voir [Surveillance en direct](/ai/fr/proctoring/#surveillance-en-direct)). Le champ **Profil de surveillance** (obligatoire) apparaît alors : choisissez un profil de surveillance à distance Isograd **avec enregistrement vidéo**. Ce profil est **imposé à tous les tests** inscrits sur la session.
+    - **Surveillants** (facultatif) — apparaît, comme le profil, lorsque le commutateur **Surveillance en direct** est activé : les administrateurs du compte disposant du privilège *Surveiller en direct les sessions de passage* qui suivent les candidats en temps réel pendant la session. Une session qui n'est pas surveillée en direct n'a pas de surveillants.
 
 3. Cliquez sur **Enregistrer**. La session apparaît immédiatement dans le tableau.
 
@@ -52,9 +56,9 @@ Vous pouvez aussi **affecter un groupe entier** à une session en une seule acti
 
 ## Modifier une session {#modifier-une-session}
 
-1. Sur la ligne de la session, cliquez sur l'icône **Modifier** (crayon) en bout de ligne. La fenêtre de modification s'ouvre, pré-remplie avec les valeurs actuelles.
+1. Sur la ligne de la session, cliquez sur l'icône **Modifier** (crayon) en bout de ligne. La fenêtre de modification s'ouvre, pré-remplie avec les valeurs actuelles. Cette icône n'est proposée qu'aux administrateurs autorisés à modifier les sessions.
 
-2. Ajustez les champs souhaités (nom, code, dates, surveillants, surveillance en direct). Désactiver la **Surveillance en direct** retire le profil imposé par la session ; les surveillants sont conservés.
+2. Ajustez les champs souhaités (nom, code, dates, surveillants, surveillance en direct). Désactiver la **Surveillance en direct** retire le profil imposé par la session ainsi que ses surveillants.
 
 3. Cliquez sur **Enregistrer**.
 
@@ -76,7 +80,7 @@ Un imprévu pendant un examen (coupure réseau, évacuation, incident dans la sa
 
 ![Session en cours avec le bouton "Mettre en pause"](img/06-session-en-cours.png)
 
-Le bouton **Mettre en pause** (icône pause) n'apparaît en bout de ligne que pour une session **en cours**, c'est-à-dire entre sa date de début et sa date de fin, et uniquement si vous disposez du privilège d'écriture sur les sessions.
+Le bouton **Mettre en pause** (icône pause) n'apparaît en bout de ligne que pour une session **en cours**, c'est-à-dire entre sa date de début et sa date de fin, et uniquement si vous êtes autorisé à modifier les sessions ou à établir les procès-verbaux de session.
 
 ### Mettre en pause
 
@@ -129,9 +133,9 @@ Le bouton **Actualiser** recharge les listes sans fermer la fenêtre.
 
 ## Procès-verbal de session {#proces-verbal}
 
-Une fois la session **terminée** (date de fin dépassée), un surveillant peut en établir le **procès-verbal** (PV) : un document PDF qui récapitule le déroulement de la session et qu'il **signe électroniquement** à l'aide d'un code reçu par email.
+Une fois la session **terminée** (date de fin dépassée), un administrateur habilité peut en établir le **procès-verbal** (PV) : un document PDF qui récapitule le déroulement de la session et qu'il **signe électroniquement** à l'aide d'un code reçu par email.
 
-Le bouton de PV apparaît en bout de ligne d'une session terminée pour les **surveillants de la session** (champ *Surveillants* du formulaire) et pour les administrateurs habilités à établir le PV de toutes les sessions. Son aspect indique l'état du PV :
+Le bouton de PV apparaît en bout de ligne d'une session terminée pour les administrateurs **habilités à établir les procès-verbaux de session** ; être surveillant de la session ne suffit pas. Son aspect indique l'état du PV :
 
 - **Générer le PV de session** — aucun PV n'a encore été généré.
 - **Visualiser le PV de session (à signer)** — le PV est généré, en attente de signature.
@@ -159,7 +163,7 @@ Le bouton de PV apparaît en bout de ligne d'une session terminée pour les **su
 Tant que le PV n'est pas signé, la fenêtre propose aussi :
 
 - **Télécharger le PDF** — le document porte alors la mention *Document provisoire, non signé*.
-- **Recevoir un nouveau code** — envoie un nouveau code à l'administrateur connecté ; un autre surveillant de la session peut ainsi signer à la place de celui qui a généré le PV.
+- **Recevoir un nouveau code** — envoie un nouveau code à l'administrateur connecté ; un autre administrateur habilité peut ainsi signer à la place de celui qui a généré le PV.
 - **Modifier et régénérer** — rouvre la fenêtre de génération avec vos observations, pour établir de nouveau le PV à partir des données actuelles. Les codes déjà envoyés ne sont plus valables.
 
 > ⚠️ **Un PV signé est définitif** — Une fois signé, le procès-verbal ne peut plus être modifié ni régénéré : seul le téléchargement du PDF reste proposé. La signature enregistre le nom et l'email du signataire, la date et une empreinte du document.
@@ -171,7 +175,7 @@ Le code de signature est valable **30 minutes**. Après cinq saisies erronées, 
 
 ### Supprimer une seule session
 
-1. Sur la ligne de la session, cliquez sur l'icône **Supprimer** (poubelle).
+1. Sur la ligne de la session, cliquez sur l'icône **Supprimer** (poubelle), proposée aux administrateurs autorisés à modifier les sessions.
 
     ![Confirmation de suppression](img/04-confirmation-suppression.png)
 

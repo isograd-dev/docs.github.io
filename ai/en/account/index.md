@@ -88,6 +88,8 @@ The **API** tab gathers what you need to connect your information system (LMS, H
 
 The **My account** page (menu **Account → My account**) gathers what concerns you personally as an administrator: your details, your interface language, your password and, if you are allowed to, your API access tokens. It is available to every administrator and only deals with **your own** account; other administrators are managed from [Administrator management](/ai/en/admins/).
 
+![The "My account" page](img/07-page-mon-compte.png)
+
 ### Edit your details
 
 1. Edit the desired fields:
@@ -106,6 +108,9 @@ The **My account** page (menu **Account → My account**) gathers what concerns 
 ### Change your password {#change-password}
 
 1. Click **Change password** at the top right of the page. A window opens.
+
+    ![The "Change password" window](img/08-modal-mot-de-passe.png)
+
 2. Enter the new password in **Password**, then again in **Confirm Password**. The **Click to generate a random password** link suggests a random password, and the eye icon shows what you typed.
 3. Click **Save**. The password is changed immediately and you stay logged in.
 
@@ -153,9 +158,16 @@ To order new credits, use the **Buy additional test credits** button below the t
 Beyond the list of packs, the **Account → Usage report** page shows detailed consumption per **group** and per **administrator**, over a chosen period. This view is useful for periodic reviews ("how much did promotion A consume over the last quarter?") and can be exported to Excel.
 
 
+### Download your invoices {#invoices}
+
+The **Account → Invoices** page lists the invoices of your account; the button at the end of the row generates the invoice as a PDF and displays a link to download it.
+
+> 💡 **Account menu entries** — **My organization** only appears if you are allowed to view the account; **Usage report**, **Invoices** and **Credit Alerts** are reserved for administrators allowed to edit it. Some platforms dedicated to a single customer show neither **Invoices** nor **Credit Alerts**.
+
+
 ## Credit alerts {#credit-alerts}
 
-The **Credit alerts** page (menu **Account → Credit Alerts**) lets you configure **three independent email alerts** to track your credit consumption without having to come back and check the account manually.
+The **Credit Alerts Management** page (menu **Account → Credit Alerts**) lets you configure **three independent email alerts** to track your credit consumption without having to come back and check the account manually.
 
 ![The "Credit alerts" page](img/05-page-alertes.png)
 
@@ -165,15 +177,15 @@ The three alerts are:
 - **Low credit alert** — an email when your credit quantity drops **below a threshold** that you set.
 - **Monthly Credit Consumption Alert** — an email **every month** summarizing your consumption for the past month.
 
-Each alert can be enabled independently via its dedicated **toggle**. For each one, you specify the **recipient** of the alert (who is not necessarily you — for example, the recipient of financial alerts could be your accounting manager).
+Each alert is enabled independently by answering **Yes** or **No** to its question. For each one, you choose the **recipient** of the alert among the administrators of the account (not necessarily you — for example, a colleague in charge of budget follow-up). As long as you have configured nothing, the three alerts are set to **Yes**.
 
 ### Configure an alert
 
-1. For the alert that interests you, **enable its toggle** (*"Receive an email alert…"*). The configuration fields become editable.
+1. For the alert that interests you, choose **Yes** for its question (*"Receive an email alert…"*). The configuration fields appear.
 
 2. Fill in:
 
-    - The **recipient** (email address) who will receive the alert.
+    - The **Email Alert Recipient** — the administrator of the account who will receive it, to be chosen in the list.
     - For the **Low credit alert** only: the **threshold** in number of credits. You will receive the alert as soon as your stock drops below this value.
 
 3. Click **Save**. The configuration is in place; no further action is required — the platform will trigger sending automatically when the conditions are met.

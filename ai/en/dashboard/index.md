@@ -52,7 +52,9 @@ Once the filters are applied, the dashboard displays:
 - **Test status** — the breakdown of the tests in the selection **registered or completed within the period** between *pending*, *started*, *completed* and *waiting for marking*.
 - **Score distribution** — the distribution of completed tests by score level (for example Initial, Basic, Operational, Advanced, Expert for Tosa assessments).
 
-Depending on the test and your account options, additional blocks may appear: an **Invitations and reminders** chart (invited candidates without reminder, reminded candidates, non-invited candidates, based on the emails sent during the period) and a **Success rate by question** table.
+The **Invitations and reminders** chart, next to the Top 10, breaks candidates down into invited without reminder, reminded and non-invited, based on the emails sent during the period.
+
+When the period exceeds one month — which is the case of the default period — the **Completed tests per month** chart is displayed full width, between the packs and the metric cards.
 
 
 ## Top 10 candidates {#top-10-candidates}

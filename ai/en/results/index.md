@@ -17,7 +17,7 @@ Each row in the table represents **one test registration for a candidate**. The 
 | **Group** | The group the candidate belongs to. |
 | **Last name** / **First name** | Candidate identity. |
 | **Test** | Subject name and test type (evaluation, certification, positioning). |
-| **Result** | Score obtained (depending on status). If the test is not finished, displays *"No result yet"*. For tests pending manual grading, this column becomes **Grader**. |
+| **Result** | Score obtained (depending on status). If the test is not finished, displays *"No result yet"*. When the test has pass criteria, a **Passed** or **Failed** pill follows the score (it also appears in the Excel export and under the gauge of the result page). For tests pending manual grading, this column becomes **Grader**. |
 | **Test protocol** | For a proctored test that is completed or pending grading, the review status of the proctoring protocol (review pending, validated, not valid). Empty for a non-proctored test. |
 
 The table adapts to the **Test Status** filter: a **Test Date** column is added for completed tests, a **Creation date** column for tests to be taken or in progress. The **Diploma Status** toggle adds the column of the same name.
@@ -58,7 +58,7 @@ The **Test Status** filter offers several values that correspond to the stages o
 - **Pending grading** — for tests containing manually graded questions (essay, uploaded document, scanned copy), the test is submitted but requires a grader's intervention.
 - **Cancelled** — the registration was cancelled before the candidate took the test. The credit is refunded to the account.
 
-> 💡 **"Pending grading"** — When you filter on this status, the **Score** column is replaced by **Grader**: this is the administrator or the pair in charge of the grading (or **AI** while an AI marking is in progress). See [Grade a test](#grade-a-test) below.
+> 💡 **"Pending grading"** — When you filter on this status, the **Result** column is replaced by **Grader**: this is the administrator or the pair in charge of the grading (or **AI** while an AI marking is in progress). See [Grade a test](#grade-a-test) below.
 
 
 ## Row actions {#row-actions}
@@ -68,7 +68,7 @@ The action buttons visible at the end of each row depend on the test status and 
 - **Analysis** — on a completed test, opens the candidate's result page (see [View result detail](#view-result-detail)).
 - **Assign grade** (grading icon) — for tests pending grading, opens the marking screen (see [Grading copies](/ai/en/grading/#mark)).
 - **View the scoring** (eye icon) — replaces **Assign grade** in double grading, once you have submitted your marking of every pending question: the test then only opens read-only for you.
-- **Assign test to grader** (silhouette icon) — for tests pending grading, assigns the test to a grader or a grader pair of your account.
+- **Assign the copy to a grader** (silhouette icon) — for tests pending grading, assigns the copy to a grader of your account.
 - **Download bundle diploma** (diploma icon) — on a completed certification bundle, instead of the **Analysis** button: opens the PDF diploma of the bundle.
 
 ![View result detail](img/03-detail-resultat.png)
@@ -80,14 +80,14 @@ Once a **group is selected** in the filter, several bulk actions become availabl
 
 ![Menu and "Group reports" window](img/04-modal-rapport-groupe.png)
 
-- **Download the group report** — a single PDF summarizing the results of every candidate in the group for a given test (comparison, ranking, overall statistics).
+- **Download group report** — a single PDF summarizing the results of every candidate in the group for a given test (comparison, ranking, overall statistics).
 - **Download the group progression report** — for groups who have taken **two** tests on the same subject (initial test + final test), generates a report comparing the evolution.
 - **Download all individual reports** — a ZIP containing one PDF per candidate.
 - **Download all individual progression reports** — a ZIP with one progression report per candidate.
-- **Download all certificates** — a ZIP with one diploma per certified candidate in the group.
-- **Send each candidate their report** — triggers sending each candidate's report by email to their address.
-- **Send each candidate their certificate** — same for validated certifications.
-- **Download the skills file** — a detailed Excel export of skill levels per candidate (useful for HR analyses).
+- **Download all diplomas** — a ZIP with one diploma per certified candidate in the group.
+- **Send report to each candidate** — triggers sending each candidate's report by email to their address.
+- **Send diploma to each candidate** — same for validated certifications.
+- **Download skills report file** — a detailed Excel export of skill levels per candidate (useful for HR analyses).
 
 ### Selecting the test and the period
 
@@ -97,7 +97,9 @@ When you click on one of the actions above, a window opens letting you specify:
 - The **language** of the report.
 - The **period** (start / end date) — restricts to tests taken within this interval.
 
-Confirm, and the report is generated. For long operations (bulk reports), the platform displays a message *"Your request has been registered. You will receive an email within 24 hours."* and the file is sent to you as soon as it is ready.
+For progression reports, the window asks instead for the **initial test** and the **final test**, each with its own period; both are required.
+
+Confirm, and the report is generated. For long operations (bulk reports), the platform displays a message *"Your request was successfully processed. You will receive an email with the requested document(s) within 24 hours"* and the file is sent to you as soon as it is ready.
 
 > ⚠️ **Group required** — As long as no group is selected, the **Group Reports** button displays a warning prompting you to pick a group and clear the search field. Bulk reports cannot be generated for your entire account in one go.
 
@@ -145,7 +147,9 @@ Tests that contain **manually graded questions** (essay, uploaded document, scan
 From the results page, you can:
 
 - **Grade** a pending test — the **Assign grade** icon at the end of the row opens the marking screen. It is offered to the grader assigned to the test, to both members of the grader pair assigned to the test and to administrators entitled to grade other graders' copies.
-- **Assign a test to a grader** — the matching icon opens a window with two lists, **Grader** and **Grader pair**: a test is entrusted to one or the other, choosing in one list clears the other. The **Assign** button confirms. The lists are filled when the table is filtered on the **Pending grading** status; the pair list only appears if your account has defined pairs. This icon is reserved for administrators entitled to grade other graders' copies.
+- **Assign the copy to a grader** — the matching icon opens a window where you choose the **Grader**; the **Assign** button confirms. The list is filled when the table is filtered on the **Pending grading** status. This icon is reserved for administrators entitled to grade other graders' copies. It does not appear on a copy to harmonise nor on a copy belonging to a grading campaign: assignment, including to a pair, is then done from the grading module — see [Grading](/ai/en/grading/).
+
+Neither **Grade** nor **Assign** is offered while a test is only waiting for its AI marking.
 
 Bulk assignment, marking with the grid, PDF copy annotation, double grading and its harmonisation are done from the **Grading** menu: see the [Grading copies](/ai/en/grading/) chapter.
 

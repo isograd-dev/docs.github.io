@@ -12,7 +12,7 @@ This chapter covers three complementary pages:
 - **[Proctored tests management](#proctored-tests-management)** — review **the sittings** already completed and validate or invalidate each test based on the collected evidence.
 - **[Live proctoring](#live-proctoring)** — watch the camera and screen of the candidates of a test session **in real time**.
 
-> 💡 **Availability** — Remote proctoring is an account option. If you do not see the pages described here in the menu, contact your Isograd representative to enable the feature.
+> 💡 **Availability** — Remote proctoring is an account option. If you do not see the pages described here in the menu, contact your Isograd representative to enable the feature. When the proctoring of your account is reviewed by your main account, the **Proctoring profiles** and **Proctoring** pages are not offered to you: only **Live proctoring** remains available.
 
 
 ## Proctoring profiles {#proctoring-profiles}
@@ -75,7 +75,7 @@ Depending on the test's content, SEB automatically allows what is needed — and
 
 Interaction rules with the other profile options:
 
-- Enabling the secure browser **ticks and locks "Prevent the candidate from opening other windows or tabs"** (the lockdown is guaranteed by SEB itself) and **disables the website whitelist** (site filtering is built into the secure browser).
+- Enabling the secure browser **ticks and locks "Prevent the candidate from opening other windows or tabs"** (the lockdown is guaranteed by SEB itself) and, on accounts that have the **Use a whitelist of allowed sites** option, unticks and locks it (site filtering is built into the secure browser).
 - **Screenshots** — regular screen captures are **not available** with the secure browser, whatever the system: the **Take regular screenshots** option is unticked and greyed out, and a note under the options explains it. **Audio and video** recording works normally. In a live-proctored session, no capture is recorded but the candidate's screen remains visible to the proctor.
 
     ![Profile with the secure browser](img/05-modal-profil-seb.png)
@@ -88,8 +88,8 @@ Interaction rules with the other profile options:
 
 The **default** profile is applied automatically to every proctored test for which no profile is explicitly chosen at registration.
 
-1. On the profile's row, click on **Set as default proctoring profile**.
-2. Confirm. The **Default** label moves to this profile; the previous default profile remains active but is no longer applied automatically.
+1. On the profile's row, click on the **Set as default proctoring profile** star.
+2. The change is immediate, with no confirmation: the **Default** marker moves to this profile; the previous default profile remains active but is no longer applied automatically.
 
 ### Edit a profile
 
@@ -103,6 +103,8 @@ The **default** profile is applied automatically to every proctored test for whi
 
 1. On the profile's row, click on the **Delete** icon.
 2. Confirm.
+
+The **default** profile has no delete icon: set another profile as default first.
 
 > ⚠️ **Profile in use** — If the profile is attached to tests, a **second confirmation** tells you how many: after the deletion, those tests are considered **unproctored** (pending tests get their proctoring credit back). The deletion is **refused** in two cases: if your account has no proctoring credit pack allowing this refund, or if the profile is used by a [live-proctored session](#live-proctoring) that is not over.
 
@@ -120,28 +122,29 @@ Each row in the table represents **one test taken under proctoring**:
 | Column | Content |
 |---|---|
 | **ID** | Internal identifier of the registration. |
-| **Full name** | Candidate identity. |
-| **Test** | Name of the subject taken. |
-| **Sitting date** | Date and time of the sitting. |
-| **Proctoring type** | Proctoring profile used (video, full screen, etc.). |
-| **Validation status** | Current state — **Pending**, **Validated**, **Invalid**. |
-| **Incident** | Number and nature of automatically detected incidents. |
+| **Last Name** | Candidate identity. |
+| **Test** | Name of the test taken. |
+| **Test Date** | Date and time of the sitting. |
+| **Proctoring type** | Proctoring type of the test (full screen, remote, etc.). This column is not displayed on accounts that use Isograd remote proctoring. |
+| **Test protocol** | Review status of the test — **Review pending**, **Validated** or **Not valid** (see [Validation statuses](#validation-statuses)). |
+| **Protocol error** | One icon per kind of detected incident. A running-person icon flags suspicious answer times: correct answers given too fast for the question to have been read. |
+| **ID document** | On accounts that use Isograd remote proctoring: a tick if the candidate provided their ID document, a cross if it is still awaited. |
 
 ### Filters
 
 The filter panel lets you target:
 
-- **Search** — free text on the candidate.
+- **Search** — free text on the candidate's name or email, or on the test's identifier or name.
 - **Period** — start and end dates of the take; by default, the page shows the tests of yesterday and today. Widen the period to find older takes.
-- **Proctoring type** — restrict by proctoring type, when the column is displayed.
-- **Validation status** — for example show only tests **Pending** review.
-- **Incident** — show only tests with or without an incident.
+- **Proctoring type** — restrict by proctoring type; this filter is always offered, even when the column is not displayed.
+- **Validation status** — for example show only the tests still to be reviewed.
+- **Protocol error** — show only tests with or without an incident.
 
 ### Review a proctored test
 
 The action buttons at the end of each row depend on the proctoring type and status:
 
-- **Display proctoring pictures** (camera icon) — opens the test's review, whose title recalls the candidate's name, organised in tabs: **Pictures taken during the test**, **Video of the test**, **Screen captures**, **Test interruptions** and **ID document**. If the proctoring profile of the test did not ask for screen captures or for an ID document, the corresponding tab is greyed out: it remains clickable and then says that no screen recording, or no ID document, was required by the profile. In the image tabs, the **Display only suspicious images** toggle filters the captures where AI has detected an anomaly; the **Reasons flagged by the AI** block then lists the detected reasons, most frequent first, with their number of occurrences (face barely visible, second device or screen, document within reach, conversation with a third party, earphones, another person present, another tab visible, screen-sharing or remote-control software…). Click a reason to show only the images flagged for that reason; click again to show them all.
+- **Display proctoring pictures** (camera icon) — opens the test's review, whose title recalls the candidate's name. Under the status, a block recalls the account (**Client**), the **Candidate** and the **Test** with their identifiers and, where relevant, the **Session**. The review is organised in tabs: **Pictures taken during the test**, **Video of the test**, **Voices detected**, **Screen captures**, **Test interruptions** and **ID document**; the **Video of the test** and **Voices detected** tabs are only present when a video was recorded. The **Voices detected** tab lists the passages of the recording where a voice was automatically detected on the soundtrack — a detection to be checked by listening: click a passage to play it. If the proctoring profile of the test did not ask for screen captures or for an ID document, the corresponding tab is greyed out: it remains clickable and then says that no screen recording, or no ID document, was required by the profile. In the image tabs, the **Display only suspicious images** toggle filters the captures where AI has detected an anomaly; the **Reasons flagged by the AI** block then lists the detected reasons, most frequent first, with their number of occurrences (face barely visible, second device or screen, document within reach, conversation with a third party, earphones, another person present, another tab visible, screen-sharing or remote-control software…). Click a reason to show only the images flagged for that reason; click again to show them all.
 
     <!-- Capture to regenerate (requires a proctored test with photos on the environment):
     ![Photos taken during the test](img/04-modal-photos.png) -->
@@ -150,7 +153,9 @@ The action buttons at the end of each row depend on the proctoring type and stat
 - **Exam protocol review comment** (magnifier icon), depending on the proctoring type — for tests with an **incident**, this window details each incident, its nature, and offers a field to record the proctor's explanation or to ask the candidate for further information.
 - **Chat log** (speech-bubbles icon) — on tests taken in a [live-proctored](#live-proctoring) session: displays the thread of messages exchanged between the candidate and the proctors, with audio listenings and conversations. The proctors' reports (*Reported by*) and these exchanges also appear in the **Test interruptions** tab of the review.
 
-> ⚠️ **AI analysis not available** — In the **Validation status** column, a warning icon next to the status signals that the AI analysis of the recordings has not been performed yet, is in progress or failed; a struck-out camera signals that no video recording was found for the test. The same message is shown at the top of the test's review; after a failure, the **Relaunch the analysis** button is offered there to administrators allowed to validate tests. In all these cases, no image has been flagged automatically: the absence of suspicious images proves nothing, review the recordings yourself.
+> 💡 **Voices detected** — In the **Test protocol** column, a red microphone next to the status signals that voices were detected on the recording; its tooltip gives the number of passages concerned.
+
+> ⚠️ **AI analysis not available** — In the **Test protocol** column, a warning icon next to the status signals that the AI analysis of the recordings has not been performed yet, is in progress or failed; a struck-out camera signals that no video recording was found for the test. The same message is shown at the top of the test's review; after a failure, the **Relaunch the analysis** button is offered there to administrators allowed to validate tests. In all these cases, no image has been flagged automatically: the absence of suspicious images proves nothing, review the recordings yourself.
 
 ### Validate or invalidate a test
 
@@ -161,23 +166,32 @@ Once the review is done, you make the call:
 
 For a **bulk action**, select several tests using the checkboxes at the start of the row, then use the **Validate selected exams** or **Invalidate selected exams** buttons in the action bar.
 
-### Validation statuses
+### Validation statuses {#validation-statuses}
+
+The review status of the test, displayed in the **Test protocol** column:
 
 | Status | Meaning |
 |---|---|
-| **Awaiting details** | An incident has been detected (for example, exit from full screen) but no explanation has been provided yet. You must detail the reasons, or ask the candidate to do so. |
-| **Detail under review** | An explanation has been entered and is awaiting review by the Isograd team (for certifications). |
-| **Explanation validated** | The Isograd team has validated the explanation; the test is compliant. |
+| **Review pending** | The test has not been validated or invalidated yet. |
 | **Validated** | The test has been validated by an account administrator. |
-| **Invalid** | The test has been invalidated by an account administrator. |
+| **Not valid** | The test has been invalidated by an account administrator. |
 
-### Request explanations from the candidate
+Incidents have their own status, distinct from the review status of the test:
 
-For certifications with an incident, you can ask the candidate to **justify the incident**:
+| Incident status | Meaning |
+|---|---|
+| **Waiting for details** | An incident has been detected (for example, exit from full screen) but no explanation has been provided yet. You must detail the reasons, or ask the candidate to do so. |
+| **Details being validated** | An explanation has been entered and is awaiting review by the Isograd team (for certifications). |
+| **Reason validated** | The Isograd team has validated the explanation; the test is compliant. |
 
-1. On the row, click on the **Send an ID request** icon (or the equivalent for an incident).
-2. The candidate receives an email inviting them to provide the explanation in their candidate area.
-3. Once their response is submitted, the status moves to **Detail under review** and you can consult it in the **Exam protocol review comment** window.
+### Request an ID document from the candidate
+
+When a candidate's ID document is awaited or has been provided and the test has not been validated or invalidated yet, you can **request it by email**:
+
+1. On the row, click on the **Send an ID request** icon (envelope). It is offered to administrators allowed to validate tests.
+2. The candidate receives an ID request email; a message tells you the result of the sending.
+
+The explanation of an incident, for its part, is entered in the test's review (**Test interruptions** tab) or in the **Exam protocol review comment** window, depending on the proctoring type.
 
 > 💡 **Validation best practices** — For official certifications, be strict about incidents (exit from full screen > 60 seconds, presence of a second person in the captures). For internal corporate evaluations, you can be more lenient — proctoring remains a deterrent as much as a punitive tool.
 
@@ -191,7 +205,7 @@ For certifications with an incident, you can ask the candidate to **justify the 
 - Your account uses **Isograd remote proctoring** (otherwise the feature does not appear).
 - An Isograd remote **proctoring profile** with **Record video and audio** ticked: it is the only compatible profile type.
 - The proctors hold the **Proctor test sessions live** privilege (see [Edit privileges](/ai/en/admins/#edit-privileges)). A proctor only sees the sessions they proctor, unless they also hold the **See every live proctored session** privilege.
-- A [test session](/ai/en/sessions/#create-a-session) created with the **Live proctoring** switch on, its proctoring profile and its proctors. The session's profile is **imposed on every test** attached to it.
+- A [test session](/ai/en/sessions/#create-a-session) created with the **Live proctoring** switch on, its proctoring profile and its proctors. This switch is only offered to administrators allowed to see every live-proctored session, and proctors can only be chosen on a live-proctored session. The session's profile is **imposed on every test** attached to it.
 
 ### Sessions in progress
 
@@ -240,7 +254,8 @@ To interrupt **all** candidates at once, use [session pause](/ai/en/sessions/#pa
 Proctoring is **not** enabled item-by-item on this page: it is decided **at the time of registration** of a candidate to a test. To enable proctoring on a test:
 
 1. Register the candidate to the test (see [Register a candidate to a test](/ai/en/candidates/#register-a-candidate-to-a-test)).
-2. In the registration window, enable the **Remote proctoring** option.
-3. Choose the **proctoring profile** to apply from the list; otherwise, the **default profile** is applied automatically.
+2. In the registration window, choose the profile to apply in the **Proctoring profile** list: there is no other option to enable.
+
+For tests that impose remote proctoring, the list is replaced by the message *"Online remote proctoring will automatically be associated with this test"*.
 
 If the candidate is registered on a [live-proctored session](#live-proctoring), the session's profile is imposed: the selector is locked and a message says so.

@@ -70,11 +70,15 @@ The edit page offers five tabs. A help message at the top reminds you that the t
 - **Has improved accessibility** — variant of the interface designed for visually impaired candidates.
 - **Items selection** — the list of questions of the test, see [Select the questions](#question-selection).
 - **Number of items** — for a *randomized* test only: how many questions each candidate receives, drawn at random from the selected list (1 000 at most).
-- **Result type** — required; how the score is computed and presented (for example number of correct answers or a percentage).
+- **Result type** — required; how the score is computed and presented (for example number of correct answers or a percentage). On a test already taken by candidates, changing it requires a confirmation (see the box below).
+- **Minimum number of correct answers to pass** or **Minimum number of points to pass** — the pass mark of the test, offered depending on the result type: the former for a result in number of correct answers, the latter for a result in sum of points.
+- **Number of decimal places of the score** — from 0 to 4; offered for the result types whose score can have decimals (average, sum of points, etc.).
 - **Navigate between items** — for an *ordered* test only: lets the candidate move back and forth between questions instead of answering them in sequence. This option is incompatible with in-application questions: it cannot be turned on if the test contains some, and the picker refuses to add any while it is on.
 - **Show item list** — for an *ordered* test only: displays the titles of the questions to the candidate after the introduction screen.
 - **Display the "Give up" button** — lets the candidate skip a question. On by default.
 - **Display the button to listen to the question** — text-to-speech of the statement. On by default.
+
+> ⚠️ **Changing the result type of a test already taken** — If candidates have already completed this test, saving a new **Result type** opens a confirmation request stating the number of tests concerned. If the new type uses a different grading, **the scores of all these tests are recomputed** within the next minutes, and their reports and AI analyses are deleted then regenerated on the next download. Otherwise the scores do not change: only the reports already generated are deleted, then regenerated with the new result type on the next download. If you decline, nothing is saved and the message "Save cancelled: the result type has not been changed." is shown.
 
 ### Select the questions {#question-selection}
 
@@ -127,8 +131,8 @@ Its edit page differs from that of an on-screen test.
 - **Maximum score** — required, a whole number greater than 0.
 - **What the grader sees of the other grader** — **Their mark only** (default), **Their mark and their whole grading (grid, comments, annotations)** or **Nothing**. In double grading nothing is visible before every copy of the pair is marked; and if the copy belongs to a grading campaign that only shows the final mark, that rule of the campaign applies once the mark is set. See [Marking as a pair](/ai/en/grading/#pair-marking).
 - **Exam type** — two tiles:
-    - **Build an exam from one or more questions of the question base** (automatically or manually marked) — the default choice.
-    - **Only use a marking grid on scanned copies**.
+    - **My exam uses questions from the database that will be marked automatically or manually** — the default choice.
+    - **I only want to use a marking grid on scanned copies that I will mark manually (or with AI help)**.
 
 ### Exam made of questions from the bank
 
@@ -156,12 +160,12 @@ Two header buttons replace those of an on-screen test:
 
 ### Scanned copies graded with a grid
 
-With the **marking grid on scanned copies** tile, the exam is linked to **a single manual marking question** of your bank, whose grid is used to grade each copy. The *Layout* and *Additional content to print* tabs disappear, and the **Marking grid selection** block offers two tiles:
+With the second tile (marking grid on scanned copies), the exam is linked to **a single manual marking question** of your bank, whose grid is used to grade each copy. The *Layout* and *Additional content to print* tabs disappear, and the **Marking grid selection** block offers two tiles:
 
-- **Use the marking grid of an existing exam** — choose a subject, then click the manual marking question you want. Only manual marking questions are listed.
-- **Create a marking grid** — choose the subject, enter a **title** (required), optionally the **statement** printed at the top of the copy, then define the **marking criteria** (at least one). The maximum score shown is the sum of the criteria weights. **Create the grid** creates a manual marking question (PDF copy upload) in your bank and links it to the exam.
+- **I want to use the marking grid of an existing exam** — choose a subject, then click the manual marking question you want. Only manual marking questions are listed.
+- **I want to create a marking grid** — in the **Create a marking grid** window, choose the subject, enter a **title** (required), optionally the **statement** printed at the top of the copy, then define the **marking criteria** (at least one). The maximum score shown is the sum of the criteria weights. **Create the grid** creates a manual marking question (PDF copy upload) in your bank and links it to the exam.
 
-Once the question is chosen, a summary shows its ID, title and maximum score, with an **Edit the question** link that opens it in the [question editor](/ai/en/question-module/question-editor/). The **Maximum score** of the exam then takes the question's value and can no longer be edited.
+Once the question is chosen, a summary shows its ID, title and maximum score, with an **Edit the question** link that opens it in the [question editor](/ai/en/question-module/question-editor/). The **Maximum score** of the exam then takes the question's value and can no longer be edited. The creation tile is then greyed out: to replace the grid, use the buttons of the summary, **Change question** (another manual marking question of your bank) or **Create a new grid**.
 
 > ⚠️ **Save the exam** — The link between the exam and its grid is only kept after clicking **Save**. Saving is refused unless the exam is linked to exactly one manual marking question with a single file upload.
 

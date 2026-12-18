@@ -6,7 +6,7 @@ layout: admin-manual
 
 Tests that contain **manually graded questions** — essay, uploaded document, recording, scanned paper copy — get no result when the candidate finishes: they stay **waiting for marking** until a grader has marked every answer. This chapter describes the whole grading workflow: assigning copies, marking with the grid, **annotating PDF copies**, double grading and harmonisation, **grading campaigns**, juries, equalisation of the marks and importing scanned paper copies.
 
-These pages are grouped in the **Grading** menu. The entries shown depend on your privileges.
+These pages are grouped in the **Grading** menu. The entries shown depend on your privileges and on your platform.
 
 | Menu entry | Purpose | For whom |
 |---|---|---|
@@ -17,7 +17,7 @@ These pages are grouped in the **Grading** menu. The entries shown depend on you
 
 The **Double grading harmonisation**, **Grader fairness** and **Equalisation** pages are not menu entries: they open from the [dashboard of a campaign](#dashboard).
 
-The **Exam scanning** menu, when offered on your platform, is used to import the copies of a paper exam (see [Scan paper copies](#exam-scanning)). The **Juries** entry is only offered on those same platforms.
+The **Exam scanning** menu, when offered on your platform, is used to import the copies of a paper exam (see [Scan paper copies](#exam-scanning)). The **Graders**, **Grading campaigns** and **Juries** entries are only offered on dedicated platforms; on the other platforms, the menu only holds the **Grading** entry.
 
 
 ## Roles {#roles}
@@ -57,6 +57,7 @@ The filter panel offers a **search** and three filters.
 - **To grade** (default) — the tests with at least one answer left to mark;
 - **Graded** — the tests that have a grader and on which nothing is left to mark. For a grader, a copy is graded as soon as they have saved their own marking;
 - **To harmonise** — the double-graded copies whose two markings are saved and that are waiting for their score (see [Harmonise double gradings](#harmonisation));
+- **Grading failed** — the copies whose automatic grading by the AI failed (see [AI grading failure](#grading-failed));
 - **All grading statuses**.
 
 A test marked by a supervisor without having been assigned keeps that supervisor as its grader: it is therefore listed among the graded tests.
@@ -71,11 +72,11 @@ A test marked by a supervisor without having been assigned keeps that supervisor
 - **By group** — the candidates of a group or sub-group.
 - **By campaign** — the copies of a [grading campaign](#campaigns); a grader is only offered the campaigns in which a copy is assigned to them.
 
-The **Scan** and **Test** selectors only list those with at least one copy of the chosen grading status. Each change reloads the list, and your filters are kept when you come back to the page.
+The **Scan** and **Test** selectors only list those with at least one copy of the chosen grading status; a grader is only offered there the scans and the tests in which a copy is assigned to them. Each change reloads the list, and your filters are kept when you come back to the page.
 
 ### Mark columns
 
-With a status other than **To grade**, the table shows the marks:
+With a status other than **To grade** and **Grading failed**, the table shows the marks:
 
 - a **grader** sees **My mark** (with the mention *draft* as long as it is not saved for good), the **Mark of the other grader** of their pair once their batch is finished (see [Mark as a pair](#pair-marking)), and the **Final mark**;
 - a **supervisor**, or an administrator allowed to view the scores of the others, sees the **Mark of the 1st grader**, the **Mark of the 2nd grader**, their **Average** and the **Final mark**.
@@ -105,6 +106,19 @@ If you select several graders or pairs, the copies are distributed evenly betwee
 ### Open a copy
 
 The **Assign grade** icon at the end of the row opens the marking screen on the first question to grade. It is offered to the assigned grader, to the members of the assigned pair and to supervisors. In double grading, once all your markings are saved, it becomes **View the scoring** (eye icon). On a graded test whose result is established, the icon becomes **Analysis** and opens the detail of the answers.
+
+### AI grading failure {#grading-failed}
+
+When the automatic grading of a question by the AI fails, the copy stays without a score until the grading is relaunched or taken over by hand. Unless another of its answers is waiting for a grader, it is no longer listed among the copies **To grade**: it is listed under the **Grading failed** grading status, offered to every administrator of the page.
+
+Under the other statuses, an alert shown below the page title gives the number of copies whose automatic grading failed; its **View these copies** link opens the list on the **Grading failed** status. The page title then recalls the number of copies whose grading failed.
+
+With this status, two actions are available:
+
+- **Relaunch the grading** — the **Relaunch the grading** icon at the end of the row puts the grading of the copy back in the processing queue. The **Relaunch every failed grading** button of the action bar does the same for every failed copy of your account, whatever the other filters. The relaunched copies leave the list; they come back to it if the grading fails again.
+- **Grade manually** — the **Grade manually** icon, offered to administrators holding the right to enter scores, hands the copy over to you: its answers waiting for the AI grading become answers to mark by hand, you become its grader if it had none, and it joins the copies **To grade**. The automatic grading is then no longer relaunched.
+
+On the marking screen, a question taken over this way keeps its grid if it is a manual submission question; otherwise it has no grid: the panel says **The automatic marking of this question failed** and invites you to enter its score with the **Edit the scoring** button.
 
 
 ## Mark a copy {#mark}
@@ -206,7 +220,7 @@ A copy is graded **twice** when it is assigned to a **grader pair** rather than 
 
 ### Build the pairs {#pairs}
 
-Open the page through the menu **Grading → Graders** (reserved for supervisors). A pair associates two administrators holding the right to enter scores.
+Open the page through the menu **Grading → Graders** (reserved for supervisors, on dedicated platforms). A pair associates two administrators holding the right to enter scores.
 
 !["Graders" page — table of the grader pairs.](img/06-binomes-correcteurs.png)
 
@@ -288,7 +302,7 @@ In every case, the test moves to the **Completed** status as soon as no answer i
 
 A **grading campaign** organises the grading of an exam: it gathers the copies coming from scans, sessions or groups, then is used to distribute them between the graders and the pairs, to follow the deadlines, to harmonise the marks and to convene the jury. A copy that belongs to no campaign is simply graded from the [Grading](#to-grade) page, by a single grader.
 
-Open the page through the menu **Grading → Grading campaigns** (reserved for campaign managers). The table shows, for each campaign, its **name**, its **exam**, the number of **copies**, the **jury**, the two **deadlines** and the **phase**. The icons at the end of the row open the **dashboard**, editing and deletion. The list can be exported to Excel.
+Open the page through the menu **Grading → Grading campaigns** (reserved for campaign managers, on dedicated platforms). The table shows, for each campaign, its **name**, its **exam**, the number of **copies**, the **jury**, the two **deadlines** and the **phase**. The icons at the end of the row open the **dashboard**, editing and deletion. The list can be exported to Excel.
 
 ### Create a campaign {#create-campaign}
 
@@ -446,7 +460,9 @@ In the **Import** tab, drag and drop the copies into the drop zone. Accepted for
 
 Copies are processed in the background: the **View scripts being imported** button tracks progress. A **ZIP** archive is also extracted in the background: it first appears as "archive being extracted", then its copies join the copies being imported. If an archive is refused, cannot be extracted or contains skipped files, the **Imported ZIP archives: points to check** box tells you so.
 
-The **Scripts already imported** table lists the copies attached to a candidate, with a search, pagination and a link to display each copy. When the scan attributes copies by identifier, the first column shows the identifier read on the copy. A message recalls the number of copies that could not be attributed and sends you to the **Reconciliation** tab.
+When the processing of some copies failed during their import — reading of the copy, attribution to the candidate or reading of the answers —, the **Scripts whose import failed** block appears below the drop zone. It lists these copies with their file name, their date and the **Display the script** icon. The **Retry** icon at the end of the row puts the copy back in the import queue: it then joins the copies being imported. A copy whose file could not be found carries the mention **File not found: cannot be retried**: import it again.
+
+The **Scripts already imported** table lists the copies attached to a candidate, with a search, pagination and, at the end of the row, the **Display the script** icon. When the scan attributes copies by identifier, the first column shows the identifier read on the copy. A message recalls the number of copies that could not be attributed and sends you to the **Reconciliation** tab.
 
 ### Reconcile copies and candidates {#reconciliation}
 

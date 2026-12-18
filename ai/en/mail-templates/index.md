@@ -239,4 +239,6 @@ Once your templates are configured, sending to a candidate is done from the page
 
 4. Click on **Send**. If the sending is immediate, the candidate receives their email within seconds.
 
+> ⚠️ **Demo account** — A demo account is limited to **3 emails**. Beyond that, sending is refused with a message inviting you to contact Isograd to activate your account.
+
 To send in bulk, select the candidates (or a group) in the **Candidate Management** list, then use in the group actions menu the **Send registration email to all candidates in group** entry — the same window opens, with an additional **Language** choice, and a confirmation stating the number of messages is requested before sending.

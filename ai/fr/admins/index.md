@@ -8,7 +8,7 @@ Un **administrateur** est un utilisateur disposant d'un accès à la console d'a
 
 ![Page principale "Gestion des administrateurs"](img/01-liste-administrateurs.png)
 
-La page **Gestion des administrateurs** liste tous les administrateurs créés sur votre compte. Chaque ligne indique le **nom**, le **prénom**, l'**adresse email** et la **date de dernière tentative de connexion**. Les filtres en haut de page permettent de restreindre la liste par texte libre ou par privilège. Les boutons d'action — **Créer un administrateur** et **Exporter vers Excel** — se trouvent dans la barre d'actions en haut du tableau.
+La page **Gestion des administrateurs** liste tous les administrateurs créés sur votre compte. Chaque ligne indique le **nom**, le **prénom**, l'**adresse email** et la **date de dernière tentative de connexion**. Les filtres, dans le bloc **Filtres** à gauche du tableau, permettent de restreindre la liste par texte libre ou par privilège. Les boutons — **Créer un administrateur**, **Importer des administrateurs** et **Exporter vers Excel** — se trouvent dans le bloc **Actions**, au-dessus des filtres.
 
 Accédez à cette page via le menu **Compte → Administrateurs**. L'entrée n'apparaît dans le menu que si vous êtes autorisé à gérer les autres administrateurs du compte.
 
@@ -55,6 +55,22 @@ Cliquez sur **Enregistrer** pour valider la création. Le nouvel administrateur 
 > 💡 **Mot de passe initial** — Aucun mot de passe ne vous est demandé. L'administrateur le définira lui-même via le **lien de premier accès** envoyé à son adresse email. Voir [Envoyer les identifiants](#envoyer-les-identifiants) pour renvoyer ce lien si nécessaire.
 
 
+> ⚠️ **Nombre maximal d'administrateurs** — Si votre pack limite le nombre d'administrateurs du compte, la création est refusée une fois cette limite atteinte, avec le message *« Vous avez atteint le nombre maximal d'administrateurs correspondant à votre pack actuel. »*
+
+
+## Importer des administrateurs {#importer-des-administrateurs}
+
+Pour créer plusieurs administrateurs en une fois, importez-les depuis un fichier. L'import se déroule en **trois temps** : choix du fichier, aperçu, puis envoi des invitations.
+
+1. Sur la page **Gestion des administrateurs**, cliquez sur **Importer des administrateurs**. La fenêtre décrit le format attendu : une ligne par administrateur, avec les colonnes **lst_nam** (nom), **fst_nam** (prénom), **ema** (adresse mail), **gen_id** (civilité), **lan_id** (langue) et **rol_id** (rôle). Elle liste les codes acceptés pour les **civilités**, les **langues** et les **rôles** de votre compte ; le bouton **Télécharger le fichier modèle** fournit un fichier prêt à remplir.
+2. Sélectionnez votre fichier (Excel ou CSV) dans **Fichier à importer**, puis cliquez sur **Importer**.
+3. La page **Aperçu de l'import d'administrateurs** indique le sort de chaque ligne : **Prêt à importer**, **Ignoré** (un administrateur utilise déjà cette adresse mail) ou en erreur, avec le motif (civilité, langue ou rôle non valide, par exemple). Un fichier est limité à **1000 administrateurs** : les lignes suivantes ne sont pas lues. Rien n'est encore créé à ce stade.
+4. Confirmez l'import. Un administrateur est créé, avec les privilèges de son rôle, pour chaque ligne prête ; la page de résultat indique le nombre d'administrateurs créés.
+5. **Aucun email n'est envoyé pendant l'import.** Sur la page de résultat, cliquez sur **Envoyer l'email d'invitation aux administrateurs créés** : chaque nouvel administrateur reçoit son lien de connexion et son mot de passe temporaire. Si certains emails n'ont pas pu partir, la page l'indique et vous pouvez relancer l'envoi.
+
+> 💡 **Adresse déjà utilisée ailleurs** — Si une adresse mail est déjà celle d'un administrateur d'un autre environnement, la ligne est en erreur : ajoutez cet administrateur avec le bouton **Créer un administrateur**.
+
+
 ## Modifier un administrateur {#modifier-un-administrateur}
 
 1. Sur la page **Gestion des administrateurs**, repérez la ligne de l'administrateur à modifier.
@@ -69,7 +85,7 @@ Cliquez sur **Enregistrer** pour valider la création. Le nouvel administrateur 
 
 4. Cliquez sur **Enregistrer**. Les changements sont appliqués immédiatement.
 
-> 💡 **Votre propre compte** — Vos informations personnelles, votre langue d'interface, votre mot de passe et vos tokens d'accès à l'API se gèrent sur la page **Mon compte** (menu **Compte → Mon compte**) — voir [Mon compte](/ai/fr/account/#mon-compte).
+> 💡 **Votre propre compte** — L'icône **Editer** n'apparaît pas sur votre propre ligne. Vos informations personnelles, votre langue d'interface, votre mot de passe et vos tokens d'accès à l'API se gèrent sur la page **Mon compte** (menu **Compte → Mon compte**) — voir [Mon compte](/ai/fr/account/#mon-compte).
 
 
 ## Modifier les privilèges {#modifier-les-privileges}
@@ -82,7 +98,7 @@ Les **privilèges** sont des droits fins (lecture, écriture, suppression) sur l
 
     ![Fenêtre de modification des privilèges](img/05-modal-privileges.png)
 
-2. La fenêtre **Gestion des privilèges** affiche les privilèges **par catégorie** : choisissez la catégorie dans la liste **Types de privilèges** pour afficher ses privilèges. Pour chaque privilège, une case à cocher indique si l'administrateur le possède. Un privilège requis par un autre privilège coché est coché automatiquement et ne peut pas être décoché.
+2. La fenêtre **Gestion des privilèges** affiche les privilèges **par catégorie** : choisissez la catégorie dans la liste **Types de privilèges** pour afficher ses privilèges. Pour chaque privilège, une case à cocher indique si l'administrateur le possède. Un privilège requis par un autre privilège coché est coché automatiquement et ne peut pas être décoché. Vous ne pouvez accorder ou retirer que les privilèges **que vous possédez vous-même** : les autres sont grisés, avec l'infobulle *« Vous ne disposez pas de ce privilège : vous ne pouvez ni l'accorder ni le retirer. »*, et restent inchangés à l'enregistrement.
 
 3. Cochez ou décochez les privilèges souhaités.
 
@@ -100,11 +116,11 @@ Certains privilèges sont **transverses** ; par exemple *Lecture/écriture des e
 
 Deux privilèges concernent la [surveillance en direct](/ai/fr/proctoring/#surveillance-en-direct) : *Surveiller en direct les sessions de passage* rend l'administrateur sélectionnable comme surveillant d'une session et lui ouvre les pages de surveillance en direct ; *Voir toutes les sessions surveillées en direct* (qui exige le précédent) lui montre toutes les sessions du compte, et pas seulement celles dont il est surveillant.
 
-> ⚠️ **Privilèges et rôle** — Les privilèges fins **s'ajoutent** au rôle, ils ne le remplacent pas. Un Administrateur principal a déjà tous les privilèges par défaut ; la fenêtre Privilèges sert surtout à **ouvrir** des accès supplémentaires à un Administrateur de groupe.
+> ⚠️ **Privilèges et rôle** — Les privilèges fins **s'ajoutent** au rôle, ils ne le remplacent pas. Un Administrateur principal a déjà tous les privilèges : l'icône **Privilèges** n'apparaît pas sur sa ligne. La fenêtre Privilèges sert surtout à **ouvrir** des accès supplémentaires à un Administrateur de groupe.
 
 ### Filtrer par privilège
 
-Le filtre **Tous les privilèges** en haut de la page principale permet d'isoler les administrateurs disposant d'un privilège donné. C'est utile pour, par exemple, identifier rapidement les administrateurs qui peuvent supprimer des candidats avant de revoir leurs droits.
+Le filtre **Privilèges** du bloc **Filtres** (par défaut sur **Tous les privilèges**) permet d'isoler les administrateurs disposant d'un privilège donné. C'est utile pour, par exemple, identifier rapidement les administrateurs qui peuvent supprimer des candidats avant de revoir leurs droits.
 
 
 ## Désactiver et débloquer un administrateur {#desactiver-administrateur}
@@ -123,14 +139,14 @@ La désactivation **empêche un administrateur de se connecter**, sans supprimer
 
 > 💡 **Désactivation vs suppression** — Préférez la **désactivation** lorsque vous voulez retirer temporairement l'accès — par exemple, un collaborateur en congé prolongé. Réservez la **suppression** aux comptes créés par erreur ou aux départs définitifs : la suppression est irréversible et fait perdre l'historique d'événements rattachés à l'administrateur.
 
-> ⚠️ **Vous ne pouvez pas vous désactiver vous-même** — Le bouton Désactiver n'apparaît pas sur votre propre ligne. Pour transférer un compte, créez d'abord un nouvel administrateur principal, demandez-lui de se connecter au moins une fois, puis demandez-lui de désactiver votre ancien compte.
+> ⚠️ **Vous ne pouvez pas vous désactiver vous-même** — Les boutons Désactiver et Débloquer n'apparaissent pas sur votre propre ligne. Pour transférer un compte, créez d'abord un nouvel administrateur principal, demandez-lui de se connecter au moins une fois, puis demandez-lui de désactiver votre ancien compte.
 
 
 ## Réinitialiser le 2FA {#reinitialiser-2fa}
 
 Si l'authentification à deux facteurs (2FA) est activée sur le compte et qu'un administrateur a perdu l'accès à son application d'authentification, vous pouvez **réinitialiser son 2FA** pour qu'il le reconfigure à sa prochaine connexion.
 
-1. Sur la ligne de l'administrateur, cliquez sur l'icône **Réinitialiser le 2FA** (icône clé). La réinitialisation est immédiate, sans demande de confirmation ; un message la confirme.
+1. Sur la ligne de l'administrateur, cliquez sur l'icône **Réinitialiser le 2FA** (icône clé). Une fenêtre vous demande de confirmer : *« Voulez-vous vraiment réinitialiser le 2FA de cet administrateur ? »* Validez ; un message confirme la réinitialisation.
 2. À sa prochaine connexion, l'administrateur sera invité à re-scanner un QR code et à reconfigurer son application d'authentification.
 
 > 💡 **Disponibilité** — L'icône **Réinitialiser le 2FA** n'apparaît que si l'authentification à deux facteurs est activée pour votre compte. Si vous ne la voyez pas, c'est que le compte ne l'utilise pas — il n'y a alors rien à réinitialiser.
@@ -161,7 +177,7 @@ Le bouton **Envoyer les identifiants** envoie à l'administrateur un email conte
 
 3. Validez. L'administrateur est supprimé immédiatement.
 
-> ⚠️ **Suppression définitive** — Contrairement à la désactivation, la suppression est **irréversible**. Les enregistrements rattachés à cet administrateur (par exemple les modèles d'email privés qu'il avait créés) deviennent orphelins ou sont également supprimés selon les cas. Avant de supprimer, **préférez la [désactivation](#desactiver-administrateur)** si l'objectif est seulement de couper l'accès.
+> ⚠️ **Suppression définitive** — Contrairement à la désactivation, la suppression est **irréversible**. Les éléments rattachés à cet administrateur ne sont pas perdus : ses groupes et ses modèles d'email **vous sont transférés**, et vous le remplacez comme destinataire des alertes crédit. Avant de supprimer, **préférez la [désactivation](#desactiver-administrateur)** si l'objectif est seulement de couper l'accès.
 
 > 💡 **Vous ne pouvez pas vous supprimer vous-même** — Comme pour la désactivation, le bouton Supprimer n'apparaît pas sur votre propre ligne.
 

@@ -34,6 +34,7 @@ The edit page (titled **Update an item**) is organised into several zones, with 
 
 3. **"Item details" section**:
     - **Title**.
+    - **Status** and **Responsible person** — the progress of the question and the administrator in charge of it (see [Metadata](#common-fields)).
     - **Difficulty** — *Easy*, *Medium* or *Hard*, set by the author. Shown in the question list and used when composing tests.
     - **Author** (the person credited for the question, distinct from the creator shown in the banner).
     - **Maximum score** (defaults to 1).
@@ -43,7 +44,7 @@ The edit page (titled **Update an item**) is organised into several zones, with 
 
 5. **"Correct answer explanation" section** — the tutorial and the hint attached to the question (see [Tutorial and hint](#tutorial)).
 
-6. **"Review Data" block** — the question's **Status** and **Responsible person**, plus a file and comments for proofreading exchanges between authors. Comments are split into two tabs: **Comments** (current) and **Archived comments**.
+6. **"Review Data" block** — a file and comments for proofreading exchanges between authors. Comments are split into two tabs: **Comments** (current) and **Archived comments**.
 
 7. **"AI assist" sidebar** on the right, if AI features are enabled on your account — AI generation buttons (see [AI generation](#ai-generation)).
 
@@ -61,8 +62,8 @@ The **Question and answers** section is organised into tabs specific to the ques
 | **Question text** | The text shown to the candidate (rich text editor). |
 | **Medias** | Illustration, reference documents, media files and audio generation attached to the statement. To generate an audio file, type the text to read and pick a **voice** among those available for the question's language. |
 | **Type-specific tabs** | Answer options or type-specific settings — for example *Submission details* and *Grading grid* for a manual submission, *Input areas* and *Answer area* for auto-graded text areas. See per-type sections. |
-| **Score calculation prompt** | For MCQs, psychometric questions and texts with dropdown lists only: describe a specific scoring rule in natural language, and the AI generates the matching computation. |
-| **Advanced** | Advanced options: **Mandatory answer in tests with navigation** and, for questions where the candidate types text, **Lock copy/paste and text selection**. |
+| **Score calculation prompt** | For MCQs, psychometric questions, texts with dropdown lists, drag-and-drop, Link, Click in area and Click in text questions: describe a specific scoring rule in natural language, then click **Generate code** — the AI generates the matching computation from the current content of the question. Test the result, and generate it again if you later change the answers, the elements or the areas. |
+| **Advanced** | Advanced options: **Mandatory answer in tests with navigation** and, for questions where the candidate types text, **Lock copy/paste and text selection**. The tab also shows the **Linked items**: the table of the other versions and languages of the question when there are any and, if you are allowed to edit other authors' questions, the field that ties them together. |
 
 Two help buttons at the top right of this section:
 
@@ -79,8 +80,8 @@ Two help buttons at the top right of this section:
 - **Subject** — subject the question is attached to. Set at creation.
 - **Domains** — assessed skill domain(s), in the **Classification** panel. Used for the candidate report's skill map.
 - **Item sets** — the question sets the question belongs to (see [Question sets](/ai/en/question-module/question-sets/)), in the **Classification** panel.
-- **Status** — *Draft*, *Production*, etc., in the review block. Controls whether candidates can be served the question.
-- **Responsible person** — administrator in charge of the question, in the review block.
+- **Status** — *Draft*, *Production*, etc., in the **Item details** section. Controls whether candidates can be served the question.
+- **Responsible person** — administrator in charge of the question, in the **Item details** section.
 - **Language** — set at creation, not editable. One question = one language.
 
 ### Title
@@ -164,7 +165,7 @@ The platform offers a range of answer types, grouped into families. The exact li
 |---|---|---|
 | **Multiple choice** | Text MCQ, Answer scale | Classic knowledge assessment. |
 | **Answer selection** | Fill in the blanks with dropdown lists | When free text would be ambiguous to grade. |
-| **Interactive questions** | Drag-and-drop, Sortable, Link, Click in area | Interactive and engaging tests. |
+| **Interactive questions** | Drag-and-drop, Sortable, Link, Click in area, Click in text | Interactive and engaging tests. |
 | **Typed answers** | Auto-graded text areas (expected answer or AI), Dictation, Manual submission | Knowledge checks and case studies. |
 | **Document or audio grading** | Upload with automatic grading | File submission graded by AI. |
 | **Specific** | Transition page | Edge cases (a page between two parts of a test). |
@@ -288,6 +289,8 @@ The **Drag-and-drop** type presents the candidate with **items** to drag and dro
 - Define the list of **items** (text, image, or both).
 - Define the **target zones** in the background illustration (typically an image with numbered slots).
 - For each item, specify the **correct target zone**.
+- On presentation to the candidate, the items to drag are shown in a **random order**: their position gives no hint about the answer.
+- By default, the candidate gets the maximum score if every item is placed correctly, and 0 otherwise. For another rule (for example one point per item placed correctly), use the **Score calculation prompt** tab (see [Editing tabs](#editing-tabs)).
 
 
 ## Sortable {#sortable}
@@ -314,6 +317,8 @@ The **Link** type offers the candidate two columns of items they must **pair**.
 - Define two lists: **column A** and **column B**.
 - Indicate which pairs are the correct associations.
 - You can have 1-to-1 or 1-to-many correspondences depending on your configuration.
+- On presentation to the candidate, the items of the left column are shown in a **random order**.
+- By default, the candidate gets the maximum score if every item is linked correctly, and 0 otherwise. For another rule (for example one point per item linked correctly), use the **Score calculation prompt** tab (see [Editing tabs](#editing-tabs)).
 
 
 ## Click in area {#click-in-area}
@@ -325,8 +330,24 @@ The **Click in area** type presents the candidate with an **image** on which the
 ### Editing
 
 - Upload the target image.
-- Define the **correct zone(s)** by rectangular coordinates.
+- In the **Graphical editor** tab, define the **correct zone(s)** with the **Add click area** button: each zone is a rectangle you move and resize on the image. Each zone carries a **number**, displayed in the zone.
 - The candidate clicks: the click is considered correct if it falls within a correct zone.
+- **The candidate must click in all the click areas to get a correct answer** — turn this switch on when the question expects several clicks: the answer is only correct if the candidate clicks in every zone, and nowhere else.
+- For another scoring rule (for example different points depending on the zone, referred to by its number, or a penalty for each click outside the zones), use the **Score calculation prompt** tab (see [Editing tabs](#editing-tabs)).
+
+
+## Click in text {#click-in-text}
+
+The **Click in text** type presents the candidate with a **text** in which they must click one or more words or expressions (spot a mistake, a keyword, a piece of information, etc.).
+
+### Editing
+
+- In the **Clickable text** tab, type the text shown to the candidate.
+- Select a word or an expression then click **Clickable** in the toolbar: the candidate will be able to click on it.
+- On a clickable element, click **Expected answer** to indicate that the candidate must click it. Clickable elements that are not expected act as **distractors**.
+- The **Clickable elements** list, below the text, sums up the numbered elements and flags the expected ones. A message warns you as long as no element is clickable or none is flagged as an expected answer.
+- **The candidate must click in all the click areas to get a correct answer** — turn this switch on when several elements are expected: the answer is only correct if the candidate clicks every expected element, and no other one. When off, the candidate clicks a single element.
+- For another scoring rule (for example one point per expected element clicked and a penalty per distractor), use the **Score calculation prompt** tab (see [Editing tabs](#editing-tabs)).
 
 
 ## Manual submission {#manual-marking}
@@ -423,7 +444,7 @@ The **Upload with automatic grading** type lets the candidate **upload a file** 
 
 The **Save** button at the top of the editor stores all modifications. Saving is done without reloading the page: a success notification appears at the top right.
 
-> ⚠️ **Production questions are read-only** — Once a question's **Status** is set to *Production* and saved, the content of the editor becomes read-only: the question is being served to candidates and must stay stable. Only the **review block** stays editable. To modify the question, set its **Status** back to *Draft* there and click **Save**: the page reloads unlocked, and the question stops being served until it is put back into *Production*. Administrators holding the appropriate privilege can also click **Unlock** in the toolbar, which does the same and assigns the question to them.
+> ⚠️ **Production questions are read-only** — Once a question's **Status** is set to *Production* and saved, the whole page becomes read-only: the question is being served to candidates and must stay stable. Nothing can be modified or saved any more — neither the content, nor the **Status**, nor the **Responsible person**, nor the review comments — and the **Save** button is disabled. To modify the question, click **Unlock** in the toolbar: the question goes back to *Draft*, is assigned to you, and the page reloads unlocked; it stops being served until it is put back into *Production*. This button is only shown to administrators allowed to put questions into production: if you do not see it, ask one of them to unlock the question.
 
 ### Check
 

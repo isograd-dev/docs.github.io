@@ -30,6 +30,7 @@ The platform accepts the following extensions:
 | PDF | `pdf` |
 | Data | `yml`, `pbix` (Power BI) |
 | Archive | `zip` |
+| Colour profile | `icc` (ICC profile) |
 
 Files whose extension is not in this list are **rejected on the browser side**, before being sent to the server.
 
@@ -64,7 +65,7 @@ On the edit page, the screen is split into two columns:
 - The **identifier** of the visual aid, shown at the top.
 - **Subject** — read-only (set at creation).
 - **Language** — read-only (set at creation).
-- **Type** — the way the aid is shown to the candidate: **Image** (inline in the text), **Image with magnifying glass** (opens on click), **Reference document** (a document embedded or offered as a link), **Keyboard** (a keyboard image, not attached to a subject).
+- **Type** — the way the aid is shown to the candidate: **Image** (inline in the text), **Image with magnifying glass** (opens on click), **Reference document** (a document embedded, or offered as a link or a download button), **Keyboard** (a keyboard image, not attached to a subject).
 - **Name** — internal label. **Warning**: the name is **simplified** on save (spaces become dashes, accents are removed, etc.); it also becomes the **stored file name**, which makes it visible to candidates if they ever inspect the page. Keep it sober.
 - An information line indicates **where the visual aid is used**: *"This visual aid is not used in any item."* if empty, or the list of question identifiers that reference it.
 
@@ -72,7 +73,7 @@ On the edit page, the screen is split into two columns:
 
 **Right column — Content**:
 
-A drop zone displays *"Drop the image or PDF document here"* / *"Click to select a file on your computer"*.
+A drop zone displays *"Drop the image or document (PDF, Office, ICC profile…) here"* / *"Click to select a file on your computer"*.
 
 - **Drag and drop** the file into the zone, or
 - **Click** the zone to open your system's file picker.
@@ -81,7 +82,7 @@ The **name** and **type** must be filled in before the upload, otherwise the pla
 
 - For an **image**, you see the thumbnail.
 - For a **PDF**, an embedded preview.
-- For other formats (Office, archive, etc.), only a link to the file is shown (**View the file**); it opens the file in a new tab.
+- For other formats (Office, archive, ICC profile, etc.), only a link to the file is shown (**View the file**); it opens the file in a new tab.
 
 A **Delete content** button under the preview removes the file while keeping the record.
 
@@ -90,7 +91,7 @@ A **Delete content** button under the preview removes the file while keeping the
 
 ## Use a visual aid in a question {#use-in-a-question}
 
-From the question editor, the **visual aid search** box on the right lists the aids of the question's subject and language: type at least three characters of the name, then click the aid to insert its **reference tag** in the statement or in an answer. The candidate-side rendering resolves the tag into the image or document.
+From the question editor, the **visual aid search** box on the right lists the aids of the question's subject and language: type at least three characters of the name, then click the aid to insert its **reference tag** in the statement or in an answer. The candidate-side rendering resolves the tag into the image or document. A **reference document** inserted in a text (PDF, Office file, ICC profile, etc.) appears there as a **download button** bearing the file name.
 
 A visual aid can be referenced from:
 

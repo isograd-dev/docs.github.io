@@ -25,6 +25,8 @@
       anchor: link
     - title: Click in area
       anchor: click-in-area
+    - title: Click in text
+      anchor: click-in-text
     - title: Manual submission
       anchor: manual-marking
     - title: Typing test
@@ -51,6 +53,8 @@
       anchor: row-actions
     - title: Action bar
       anchor: bulk-actions
+    - title: Actions on selection
+      anchor: actions-on-selection
     - title: Import questions
       anchor: import-questions
     - title: Export to Excel

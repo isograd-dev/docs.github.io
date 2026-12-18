@@ -3,6 +3,8 @@
   sections:
     - title: Account details
       anchor: account-details
+    - title: My account
+      anchor: my-account
     - title: Packs and credits
       anchor: packs-and-credits
     - title: Credit alerts
@@ -15,6 +17,8 @@
       anchor: administrator-types
     - title: Add an administrator
       anchor: add-an-administrator
+    - title: Import administrators
+      anchor: import-administrators
     - title: Edit an administrator
       anchor: edit-an-administrator
     - title: Edit privileges
@@ -151,6 +155,8 @@
       anchor: add-a-candidate
     - title: Import candidates
       anchor: import-candidates
+    - title: Anonymous candidates
+      anchor: anonymous-candidates
     - title: Register a candidate to a test
       anchor: register-a-candidate-to-a-test
     - title: Send invitations

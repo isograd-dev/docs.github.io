@@ -34,6 +34,7 @@ La page d'édition (titre **Éditer une question**) est organisée en plusieurs 
 
 3. **Section « Caractéristiques générales »** :
     - **Titre**.
+    - **Statut** et **Personne concernée** — l'état d'avancement de la question et l'administrateur qui en a la charge (voir [Métadonnées](#champs-communs)).
     - **Difficulté** — *Facile*, *Moyenne* ou *Difficile*, fixée par l'auteur. Affichée dans la liste des questions et utilisée à la composition des tests.
     - **Créateur de la question** (personne créditée pour la question, distincte du créateur affiché dans le bandeau).
     - **Score maximal** (par défaut 1).
@@ -43,7 +44,7 @@ La page d'édition (titre **Éditer une question**) est organisée en plusieurs 
 
 5. **Section « Explications concernant la solution »** — le tutoriel et l'indication associés à la question (voir [Tutoriel et indication](#tutoriel)).
 
-6. **Bloc « Informations de revue »** — le **Statut** de la question et la **Personne concernée**, plus un fichier et des commentaires pour les échanges de relecture entre auteurs. Les commentaires sont répartis en deux onglets : **Commentaires** (en cours) et **Anciens commentaires**.
+6. **Bloc « Informations de revue »** — un fichier et des commentaires pour les échanges de relecture entre auteurs. Les commentaires sont répartis en deux onglets : **Commentaires** (en cours) et **Anciens commentaires**.
 
 7. **Volet « AI assist »** sur la droite, si les fonctionnalités d'IA sont activées sur votre compte — boutons de génération par IA (voir [Génération par IA](#generation-ia)).
 
@@ -61,8 +62,8 @@ La section **Question et réponses** est organisée en onglets propres au conten
 | **Énoncé de la question** | Le texte affiché au candidat (éditeur de texte enrichi). |
 | **Medias** | Illustration, documents de référence, fichiers média et génération audio attachés à l'énoncé. Pour générer un fichier audio, saisissez le texte à lire et choisissez une **voix** parmi celles disponibles pour la langue de la question. |
 | **Onglets propres au type** | Propositions de réponse ou paramètres propres au type — par exemple *Détails des soumissions* et *Grille d'évaluation* pour une soumission manuelle, *Zones de saisie* et *Zone de réponse* pour des zones de texte à correction automatique. Voir les sections par type. |
-| **Prompt de calcul du score** | Pour les QCM, les questions psychométriques et les textes avec listes déroulantes uniquement : décrivez en langage naturel une règle de calcul du score particulière, et l'IA génère le calcul correspondant. |
-| **Avancé** | Options avancées : **Réponse obligatoire dans les tests avec navigation** et, pour les questions où le candidat saisit du texte, **Verrouiller le copier/coller et la sélection**. |
+| **Prompt de calcul du score** | Pour les QCM, les questions psychométriques, les textes avec listes déroulantes, les glisser-déposer, les questions Relier, Cliquer sur zone et Cliquer dans un texte : décrivez en langage naturel une règle de calcul du score particulière, puis cliquez sur **Générer le code de vérification** — l'IA génère le calcul correspondant à partir du contenu actuel de la question. Testez le résultat, et générez-le à nouveau si vous modifiez ensuite les réponses, les éléments ou les zones. |
+| **Avancé** | Options avancées : **Réponse obligatoire dans les tests avec navigation** et, pour les questions où le candidat saisit du texte, **Verrouiller le copier/coller et la sélection**. L'onglet affiche aussi les **Questions liées** : le tableau des autres versions et langues de la question lorsqu'il en existe et, si vous avez le droit de modifier les questions des autres auteurs, le champ qui les rattache entre elles. |
 
 Deux boutons d'aide en haut à droite de cette section :
 
@@ -79,8 +80,8 @@ Deux boutons d'aide en haut à droite de cette section :
 - **Sujet** — sujet auquel la question est rattachée. Fixé à la création.
 - **Domaines** — domaine(s) de compétence évalué(s), dans le volet **Classification**. Pour la cartographie du rapport candidat.
 - **Jeux de questions** — les jeux auxquels la question appartient (voir [Jeux de questions](/ai/fr/question-module/question-sets/)), dans le volet **Classification**.
-- **Statut** — *En rédaction*, *Production*, etc., dans le bloc de revue. Détermine si la question peut être posée aux candidats.
-- **Personne concernée** — administrateur en charge de la question, dans le bloc de revue.
+- **Statut** — *En rédaction*, *Production*, etc., dans la section **Caractéristiques générales**. Détermine si la question peut être posée aux candidats.
+- **Personne concernée** — administrateur en charge de la question, dans la section **Caractéristiques générales**.
 - **Langue** — fixée à la création, non modifiable. Une question = une langue.
 
 ### Titre
@@ -164,7 +165,7 @@ La plateforme propose une gamme de types de réponse, regroupables en familles. 
 |---|---|---|
 | **Choix multiple** | QCM texte, échelle de réponse | Évaluation classique des connaissances. |
 | **Choix de réponse** | Texte à compléter avec listes déroulantes | Quand la saisie libre serait ambiguë à corriger. |
-| **Questions interactives** | Glisser-déposer, Trier, Relier, Cliquer sur zone | Tests interactifs et engageants. |
+| **Questions interactives** | Glisser-déposer, Trier, Relier, Cliquer sur zone, Cliquer dans un texte | Tests interactifs et engageants. |
 | **Questions de saisie** | Zones de texte à correction automatique (réponse attendue ou IA), Dictée, Soumission manuelle | Évaluation de connaissances ou mises en situation. |
 | **Correction automatique de document ou d'audio** | Soumission avec notation automatique | Soumission de fichiers évalués par IA. |
 | **Spécifiques** | Page de transition | Cas particuliers (page entre deux parties d'un test). |
@@ -288,6 +289,8 @@ Le type **Glisser-déposer** présente au candidat des **items** à glisser-dép
 - Définissez la liste des **items** (texte, image, ou les deux).
 - Définissez les **zones cibles** dans l'illustration de fond (généralement une image avec des emplacements numérotés).
 - Pour chaque item, précisez la **zone cible correcte**.
+- À la présentation au candidat, les items à faire glisser sont affichés dans un **ordre aléatoire** : leur position ne donne aucun indice sur la réponse.
+- Par défaut, le candidat obtient le score maximal s'il place correctement tous les items, et 0 sinon. Pour une autre règle (par exemple un point par item bien placé), utilisez l'onglet **Prompt de calcul du score** (voir [Onglets de l'édition](#onglets-edition)).
 
 
 ## Trier — ordonnancement {#sortable}
@@ -314,6 +317,8 @@ Le type **Relier** propose au candidat deux colonnes d'items qu'il doit **appari
 - Définissez deux listes : la **colonne A** et la **colonne B**.
 - Indiquez quelles paires sont les bonnes associations.
 - Vous pouvez avoir des correspondances 1-vers-1 ou des correspondances 1-vers-plusieurs selon votre configuration.
+- À la présentation au candidat, les items de la colonne de gauche sont affichés dans un **ordre aléatoire**.
+- Par défaut, le candidat obtient le score maximal s'il relie correctement tous les items, et 0 sinon. Pour une autre règle (par exemple un point par item bien relié), utilisez l'onglet **Prompt de calcul du score** (voir [Onglets de l'édition](#onglets-edition)).
 
 
 ## Cliquer sur zone {#click-in-area}
@@ -325,8 +330,24 @@ Le type **Cliquer sur zone** présente au candidat une **image** sur laquelle il
 ### Édition
 
 - Téléversez l'image cible.
-- Définissez la ou les **zones correctes** par coordonnées rectangulaires.
+- Dans l'onglet **Editeur graphique**, définissez la ou les **zones correctes** avec le bouton **Ajouter une zone de clic** : chaque zone est un rectangle que vous déplacez et redimensionnez sur l'image. Chaque zone porte un **numéro**, affiché dans la zone.
 - Le candidat clique : le clic est considéré juste s'il tombe dans une zone correcte.
+- **Le candidat doit cliquer dans toutes les zones de clic pour avoir une réponse correcte** — activez ce commutateur lorsque la question attend plusieurs clics : la réponse n'est juste que si le candidat clique dans chaque zone, et nulle part ailleurs.
+- Pour une autre règle de calcul (par exemple des points différents selon la zone, désignée par son numéro, ou une pénalité par clic en dehors des zones), utilisez l'onglet **Prompt de calcul du score** (voir [Onglets de l'édition](#onglets-edition)).
+
+
+## Cliquer dans un texte {#click-in-text}
+
+Le type **Cliquer dans un texte** présente au candidat un **texte** dans lequel il doit cliquer sur un ou plusieurs mots ou expressions (repérer une faute, un mot-clé, une information…).
+
+### Édition
+
+- Dans l'onglet **Texte à cliquer**, saisissez le texte présenté au candidat.
+- Sélectionnez un mot ou une expression puis cliquez sur **Cliquable** dans la barre d'outils : le candidat pourra cliquer dessus.
+- Sur un élément cliquable, cliquez sur **Réponse attendue** pour indiquer que le candidat doit le cliquer. Les éléments cliquables qui ne sont pas attendus servent de **distracteurs**.
+- La liste **Éléments cliquables**, sous le texte, récapitule les éléments numérotés et signale ceux qui sont attendus. Un message vous avertit tant qu'aucun élément n'est cliquable ou qu'aucun n'est marqué comme réponse attendue.
+- **Le candidat doit cliquer dans toutes les zones de clic pour avoir une réponse correcte** — activez ce commutateur lorsque plusieurs éléments sont attendus : la réponse n'est juste que si le candidat clique tous les éléments attendus, et aucun autre. Désactivé, le candidat ne clique qu'un seul élément.
+- Pour une autre règle de calcul (par exemple un point par élément attendu cliqué et une pénalité par distracteur), utilisez l'onglet **Prompt de calcul du score** (voir [Onglets de l'édition](#onglets-edition)).
 
 
 ## Soumission manuelle {#manual-marking}
@@ -423,7 +444,7 @@ Le type **Correction automatique de document ou d'audio** permet au candidat de 
 
 Le bouton **Enregistrer** en haut de l'éditeur sauvegarde l'ensemble des modifications. La sauvegarde se fait sans rechargement de page : une notification de succès apparaît en haut à droite.
 
-> ⚠️ **Les questions en Production sont en lecture seule** — Dès que le **Statut** d'une question est passé à *Production* et enregistré, le contenu de l'éditeur devient en lecture seule : la question est posée aux candidats et doit rester stable. Seul le **bloc de revue** reste modifiable. Pour modifier la question, repassez-y son **Statut** à *En rédaction* et cliquez sur **Enregistrer** : la page se recharge déverrouillée, et la question cesse d'être posée jusqu'à son retour en *Production*. Les administrateurs disposant du privilège adéquat peuvent aussi cliquer sur **Déverrouiller** dans la barre d'outils, qui fait la même chose et leur attribue la question.
+> ⚠️ **Les questions en Production sont en lecture seule** — Dès que le **Statut** d'une question est passé à *Production* et enregistré, toute la page devient en lecture seule : la question est posée aux candidats et doit rester stable. Plus rien ne peut être modifié ni enregistré — ni le contenu, ni le **Statut**, ni la **Personne concernée**, ni les commentaires de revue — et le bouton **Enregistrer** est désactivé. Pour modifier la question, cliquez sur **Déverrouiller** dans la barre d'outils : la question repasse *En rédaction*, vous est attribuée, et la page se recharge déverrouillée ; elle cesse d'être posée jusqu'à son retour en *Production*. Ce bouton n'est affiché qu'aux administrateurs autorisés à mettre les questions en production : si vous ne le voyez pas, demandez à l'un d'eux de déverrouiller la question.
 
 ### Vérifier
 

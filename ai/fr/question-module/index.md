@@ -10,18 +10,18 @@ Si vous êtes administrateur de compte client (gestion des candidats, sessions, 
 
 ## Accéder au module
 
-Après connexion, vous arrivez dans le **module candidats** (tableau de bord, candidats, résultats). Pour passer au module Questions, ouvrez les cartes de changement de module en bas du menu de gauche et cliquez sur **Gestion des questions**. La carte **Gestion des candidats** permet de revenir. Le module est accessible aux administrateurs disposant du privilège de lecture des questions.
+Après connexion, vous arrivez dans le **module candidats** (tableau de bord, candidats, résultats). Pour passer au module Questions, ouvrez les cartes de changement de module en bas du menu de gauche et cliquez sur **Gestion des questions**. La carte **Gestion des passages de tests** permet de revenir. Le module est accessible aux administrateurs disposant du privilège de lecture des questions.
 
 Le menu de gauche du module Questions comporte les entrées suivantes :
 
 | Menu | Contenu |
 |---|---|
-| **Questions** | La liste des questions, et un sous-menu **Echelles de réponses**. |
+| **Questions** | La liste des questions, et les sous-menus **Echelles de réponses** et **Questions liées** (questions d'un sujet et d'une langue qui n'ont pas de question liée dans un autre sujet et une autre langue). |
 | **Sujets** | La liste des sujets. |
 | **Catégories** | Sous-menus **Jeux de questions** et **Domaines**. |
-| **Tests** | La liste des tests construits à partir de vos questions. Affiché aux administrateurs disposant du privilège de lecture des tests. |
 | **Aides visuelles** | Images et documents de référence partagés entre les questions. |
-| **Système** | **Sélectionner une IA** — choix du modèle d'IA utilisé par les fonctions d'assistance. |
+| **Tests** | La liste des tests construits à partir de vos questions. Affiché aux administrateurs disposant du privilège de lecture des tests. |
+| **Système** | **Sélectionner une IA** — choix du modèle d'IA utilisé par les fonctions d'assistance. Proposé uniquement lorsque les fonctions d'IA sont activées sur votre compte. |
 
 ## Architecture du contenu
 

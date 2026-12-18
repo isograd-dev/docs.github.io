@@ -10,6 +10,8 @@ This chapter covers the entire life cycle of a candidate on the Tosa platform: a
 
 The **Candidate management** page is presented as a table listing all your candidates. The filters at the top of the page let you narrow the display (free-text search, membership in a group or sub-group, candidates having a test to take, display of the connection status, inclusion of archived candidates). The main actions — add a candidate, import a file, apply a group action, export to Excel — are located in the action bar at the top of the table.
 
+Access this page via the menu **Candidates → Candidates**. The buttons for adding a candidate and importing a candidate file only appear if you are allowed to create and edit candidates.
+
 
 ## Add a candidate {#add-a-candidate}
 
@@ -33,7 +35,7 @@ This procedure allows you to create a candidate individually. To add several can
     - **Email Address** — address at which the candidate will receive their invitations and access their workspace.
     - **Language** — the candidate's language, later preselected when registering them to tests.
 
-    Depending on your account options, the form also offers other fields, for example **Additional Time** or **External ID**.
+    The form also offers the **Additional Time** granted to the candidate and the visual-impairment option. Depending on your account options, other fields are added, for example the **External ID**, the date of birth or the option allowing the candidate to interrupt certifications.
 
 4. Click **Save**. The candidate is created and you are automatically redirected to their test registration page.
 
@@ -106,7 +108,7 @@ When exam scripts are marked **anonymously**, each script only carries an **iden
 
 As with the candidate import, each import takes place in **two stages**: a **preview** that saves nothing, then the confirmation.
 
-> 💡 **Availability** — The **Anonymous candidates** menu only appears on platforms that have the scanned-script marking module. The scripts themselves are imported from that module — see [Scan paper copies](/ai/en/grading/#exam-scanning).
+> 💡 **Availability** — The **Anonymous candidates** menu only appears on platforms that have the scanned-script marking module. The scripts themselves are imported from that module — see [Scan paper copies](../grading/#exam-scanning).
 
 ### Import an identifier file {#import-identifiers}
 
@@ -200,7 +202,7 @@ Below the button bar, the **planned tests table** lists all the candidate's regi
 
 3. Complete, depending on your account options:
 
-    - **Session** — attaches the registration to an existing test session (**No associated session** by default). The **Create a new session...** entry takes you directly to the session creation page; on some accounts, the session is mandatory.
+    - **Session** — attaches the registration to an existing test session (**No associated session** by default). The **Create a new session...** entry takes you directly to the session creation page; on some accounts, the session is mandatory: without a session, the registration is refused with the message *"This test must be associated with a session"*.
     - **Proctoring profile** — **No proctoring** or one of your [proctoring profiles](../proctoring/) (full screen, remote proctoring…). For a **certification**, your account's default profile is preselected; if remote proctoring is mandatory on your account, it is applied automatically and a message says so. If the chosen session is **proctored live**, the proctoring profile is **imposed by the session**: the selector is locked and the message *"Proctoring profile imposed by the live-proctored session"* is displayed.
 
 4. Click **Register** to chain another registration in the same window, or **Register and Close**. The test appears immediately in the planned tests table.
@@ -217,7 +219,8 @@ Each row is a registration: test, status (pending, started, complete, waiting fo
 
 The action buttons appear when hovering over the row:
 
-- **Delete** — removes the registration of a test that has not started; the credit is refunded. Depending on your account, the platform offers to notify the candidate of the cancellation by email.
+- **Delete** — removes the registration of a test that has not started; the credit is refunded. Depending on your account, the platform offers to notify the candidate of the cancellation by email. If you are allowed to edit started tests, the button is also offered on a test in progress or finished, after a confirmation.
+- **View** — on a started test, shows the questions the candidate has already answered.
 - **Parameters** (pending test) — changes the **Session**, the **Proctoring profile** and the **Disable in-application** option without deleting the registration. Here too, a live-proctored session imposes its proctoring profile.
 
     !["Test parameters" window](img/13-modal-parametres-test.png)
@@ -292,7 +295,7 @@ Groups let you organize your candidate population (by class, department, client,
 
 ### Access the groups
 
-From the navigation menu, click **Groups**.
+Access this page via the menu **Candidates → Groups**.
 
 ![Main groups page](img/09-page-groupes.png)
 
@@ -315,10 +318,11 @@ The **Group management** page displays all your groups in a hierarchical form. A
 
 ### Add a candidate to a group
 
-Two methods:
+Three methods:
 
 - **From the candidate's record**: click **Edit candidate details**, then the **Update** button of the **Group(s)** field, and add the candidate to the desired groups.
 - **Group action** on the candidate list: filter on the original group, select the candidates, then **Add selected candidates to a group**. The candidates join the chosen group(s) without leaving their current group.
+- **From the groups page**: on the group's row, click the **Add / Remove candidates from this group** button.
 
 ### Group actions
 
@@ -331,8 +335,10 @@ Once your candidates are organized into groups, the **Group** filter on the **Ca
 - **Delete candidates**.
 - **Add the candidates to a group** — without removing them from their current group.
 - **Assign a session or a proctoring profile to a test** — for a pending test, choose the session and, if needed, the proctoring profile. A live-proctored session imposes its own profile on every test attached to it.
-- **Set assessment options** and **Set certification options** — display of results to the candidate, report delivery, diploma sending and recipients, applied to the whole selection. Each entry only appears if your account has the corresponding pack type.
-- **No retake** — offered only on accounts where the retake of failed certifications is enabled. The checked candidates (or every candidate of the group when none is checked) will no longer be allowed to retake their failed certifications; the other candidates are left unchanged. You are asked to confirm before the action is applied.
-- **Generate badges** — issuing of Credly digital badges for the eligible certifications of the selection.
+- **Set assessment options** and **Set certification options** — display of results to the candidate, report delivery, diploma sending and recipients, applied to the whole selection. Each entry only appears if your account has the corresponding pack type and if you are allowed to edit test parameters.
+- **No retake** — offered only on accounts where the retake of failed certifications is enabled. The checked candidates (or every candidate of the group when it spans several pages and no check boxes are displayed) will no longer be allowed to retake their failed certifications; the other candidates are left unchanged. You are asked to confirm before the action is applied.
+- **Generate badges** — issuing of Credly digital badges for the eligible certifications of the selection. This entry does not exist on platforms dedicated to a single customer.
+
+> 💡 **Entries depend on your privileges** — The temporary password, the deletion of candidates and the addition to a group require the right to edit candidates; registration, deletion of pending tests and assignment of a session or profile require the right to edit tests. Entries that are not open to you do not appear in the menu.
 
 > 💡 **Archiving vs deletion** — **Archiving** a group is done from the **Group management** page and is non-destructive: it hides the group and its candidates from the lists by default, but preserves the history of past tests. **Deleting** candidates is final — use it only for candidates created in error.

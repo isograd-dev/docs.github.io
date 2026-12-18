@@ -88,6 +88,8 @@ L'onglet **API** regroupe ce qu'il faut pour connecter votre système d'informat
 
 La page **Mon compte** (menu **Compte → Mon compte**) regroupe ce qui vous concerne personnellement en tant qu'administrateur : vos coordonnées, votre langue d'interface, votre mot de passe et, si vous y êtes autorisé, vos tokens d'accès à l'API. Elle est accessible à tous les administrateurs et ne porte que sur **votre propre** compte ; les autres administrateurs se gèrent depuis [Gestion des administrateurs](/ai/fr/admins/).
 
+![Page "Mon compte"](img/07-page-mon-compte.png)
+
 ### Modifier vos informations
 
 1. Modifiez les champs souhaités :
@@ -106,6 +108,9 @@ La page **Mon compte** (menu **Compte → Mon compte**) regroupe ce qui vous con
 ### Changer votre mot de passe {#changer-mot-de-passe}
 
 1. Cliquez sur **Changer le mot de passe** en haut à droite de la page. Une fenêtre s'ouvre.
+
+    ![Fenêtre "Changer le mot de passe"](img/08-modal-mot-de-passe.png)
+
 2. Saisissez le nouveau mot de passe dans **Mot de passe**, puis à nouveau dans **Confirmer le mot de passe**. Le lien **Générer un mot de passe** propose un mot de passe aléatoire, et l'icône œil affiche la saisie en clair.
 3. Cliquez sur **Enregistrer**. Le mot de passe est modifié immédiatement et vous restez connecté.
 
@@ -153,9 +158,16 @@ Pour commander de nouveaux crédits, utilisez le bouton **Acheter des crédits d
 Au-delà de la liste des packs, la page **Compte → Consommation de crédits** présente la consommation détaillée par **groupe** et par **administrateur**, sur une période choisie. Cette vue est utile pour les bilans périodiques (« combien la promotion A a-t-elle consommé sur le dernier trimestre ? ») et peut être exportée vers Excel.
 
 
+### Télécharger vos factures {#factures}
+
+La page **Compte → Factures** liste les factures de votre compte ; le bouton en bout de ligne génère la facture au format PDF et affiche un lien pour la télécharger.
+
+> 💡 **Entrées du menu Compte** — **Mon organisation** n'apparaît que si vous êtes autorisé à consulter le compte ; **Consommation de crédits**, **Factures** et **Alertes crédits** sont réservées aux administrateurs autorisés à le modifier. Certaines plateformes dédiées à un client n'affichent ni **Factures** ni **Alertes crédits**.
+
+
 ## Alertes crédit {#alertes-credit}
 
-La page **Alertes crédit** (menu **Compte → Alerte crédit**) permet de configurer **trois alertes par email** indépendantes pour suivre votre consommation de crédits sans avoir à venir vérifier le compte manuellement.
+La page **Gestion des alertes crédit** (menu **Compte → Alertes crédits**) permet de configurer **trois alertes par email** indépendantes pour suivre votre consommation de crédits sans avoir à venir vérifier le compte manuellement.
 
 ![Page "Alertes crédit"](img/05-page-alertes.png)
 
@@ -165,16 +177,16 @@ Les trois alertes sont :
 - **Alerte de nombre de crédits** — un email lorsque votre quantité de crédits passe **sous un seuil** que vous définissez.
 - **Alerte de consommation mensuelle** — un email **chaque mois** récapitulant votre consommation du mois écoulé.
 
-Chaque alerte est activable indépendamment via son **commutateur** dédié. Pour chacune, vous précisez le **destinataire** de l'alerte (qui n'est pas forcément vous — par exemple, le destinataire des alertes financières peut être votre responsable comptable).
+Chaque alerte s'active indépendamment en répondant **Oui** ou **Non** à sa question. Pour chacune, vous choisissez le **destinataire** de l'alerte parmi les administrateurs du compte (ce n'est pas forcément vous — par exemple, un collègue chargé du suivi budgétaire). Tant que vous n'avez rien configuré, les trois alertes sont sur **Oui**.
 
 ### Configurer une alerte
 
-1. Pour l'alerte qui vous intéresse, **activez le commutateur** *« Recevoir un mail d'alerte… »*. Les champs de configuration deviennent éditables.
+1. Pour l'alerte qui vous intéresse, choisissez **Oui** à la question *« Recevoir un mail d'alerte… »*. Les champs de configuration apparaissent.
 
 2. Renseignez :
 
-    - Le **destinataire** (adresse email) qui recevra l'alerte.
-    - Pour l'**Alerte de nombre de crédits** uniquement : le **seuil** en nombre de crédits. Vous recevrez l'alerte dès que votre stock passe sous cette valeur.
+    - Le **Destinataire de l'alerte** — l'administrateur du compte qui la recevra, à choisir dans la liste.
+    - Pour l'**Alerte de nombre de crédits** uniquement : le **Seuil** en nombre de crédits. Vous recevrez l'alerte dès que votre stock passe sous cette valeur.
 
 3. Cliquez sur **Enregistrer**. La configuration est mise en place ; aucune action complémentaire n'est requise — la plateforme déclenchera l'envoi automatiquement quand les conditions seront remplies.
 

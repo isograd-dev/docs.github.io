@@ -12,7 +12,7 @@ Accédez à la page via le menu **Sujets**.
 
 Le tableau liste tous les sujets que vous êtes autorisé à voir, avec leur **identifiant** et leur **nom**, précédé de leur icône (ou d'initiales colorées si aucune icône n'a été téléversée). Le filtre **Rechercher** à gauche permet de cibler un sujet par son nom ; le filtre **Langue** peut rester sur *Toutes les langues*, les sujets n'étant pas rattachés à une langue sur votre plateforme.
 
-> 💡 **Qui voit quels sujets ?** — Un administrateur principal voit tous les sujets du compte. Les autres administrateurs ne voient que les sujets sur lesquels ils ont été habilités (voir [Administrateurs autorisés](#administrateurs-autorises)), ainsi que les sujets qu'ils ont créés eux-mêmes.
+> 💡 **Qui voit quels sujets ?** — Les administrateurs qui disposent du privilège de voir **tous** les sujets voient tous les sujets du compte. Les autres administrateurs ne voient que les sujets sur lesquels ils ont été habilités (voir [Administrateurs autorisés](#administrateurs-autorises)), ainsi que les sujets qu'ils ont créés eux-mêmes.
 
 
 ## Créer un sujet {#creer-un-sujet}
@@ -21,7 +21,7 @@ Le tableau liste tous les sujets que vous êtes autorisé à voir, avec leur **i
 
 2. La plateforme crée immédiatement un sujet vide et ouvre sa fiche d'édition (page **Modifier un sujet**).
 
-3. Renseignez au minimum le **nom** dans l'onglet **Description**, puis cliquez sur **Enregistrer** en haut à droite.
+3. Renseignez au minimum le **Nom** et le **Nom long**, tous deux obligatoires, dans l'onglet **Description**, puis cliquez sur **Enregistrer** en haut à droite.
 
 Le sujet apparaît dans la liste dès sa création. Vous pouvez revenir compléter les autres onglets plus tard.
 

@@ -3,6 +3,8 @@
   sections:
     - title: Détails du compte
       anchor: details-du-compte
+    - title: Mon compte
+      anchor: mon-compte
     - title: Packs et crédits
       anchor: packs-et-credits
     - title: Alertes crédit
@@ -15,6 +17,8 @@
       anchor: types-d-administrateurs
     - title: Ajouter un administrateur
       anchor: ajouter-un-administrateur
+    - title: Importer des administrateurs
+      anchor: importer-des-administrateurs
     - title: Modifier un administrateur
       anchor: modifier-un-administrateur
     - title: Modifier les privilèges
@@ -151,6 +155,8 @@
       anchor: ajouter-un-candidat
     - title: Importer des candidats
       anchor: importer-des-candidats
+    - title: Candidats anonymes
+      anchor: candidats-anonymes
     - title: Inscrire un candidat à un test
       anchor: inscrire-un-candidat-a-un-test
     - title: Envoyer les invitations

@@ -12,7 +12,7 @@ Open the page from the menu **Subjects**.
 
 The table lists every subject you are allowed to see, with its **ID** and its **name**, preceded by its icon (or coloured initials when no icon has been uploaded). The **Search** filter on the left narrows the list by name; the **Language** filter can stay on *All languages*, since subjects are not tied to a language on your platform.
 
-> 💡 **Who sees which subjects?** — A main administrator sees every subject of the account. Other administrators see only the subjects they have been authorised on (see [Authorized administrators](#authorized-administrators)), plus the subjects they created themselves.
+> 💡 **Who sees which subjects?** — Administrators who hold the privilege to see **all** subjects see every subject of the account. Other administrators see only the subjects they have been authorised on (see [Authorized administrators](#authorized-administrators)), plus the subjects they created themselves.
 
 
 ## Create a subject {#create-a-subject}
@@ -21,7 +21,7 @@ The table lists every subject you are allowed to see, with its **ID** and its **
 
 2. The platform immediately creates an empty subject and opens its edit form (page **Edit a subject**).
 
-3. Fill in at least the **name** in the **Description** tab, then click **Save** at the top right.
+3. Fill in at least the **Name** and the **Long name**, both required, in the **Description** tab, then click **Save** at the top right.
 
 The subject appears in the list as soon as it has been created. You can come back later to complete the other tabs.
 

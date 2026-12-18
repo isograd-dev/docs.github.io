@@ -6,7 +6,7 @@ layout: admin-manual
 
 Les tests qui comportent des **questions à correction manuelle** — rédaction, document déposé, enregistrement, copie papier scannée — ne reçoivent pas de résultat à la fin du passage : ils restent **en attente de notation** jusqu'à ce qu'un correcteur ait noté chaque réponse. Ce chapitre décrit l'ensemble du circuit de correction : attribution des copies, notation avec la grille, **annotation des copies PDF**, double correction et harmonisation, **campagnes de correction**, jurys, péréquation des notes et import de copies papier scannées.
 
-Ces pages sont regroupées dans le menu **Corrections**. Les entrées affichées dépendent de vos privilèges.
+Ces pages sont regroupées dans le menu **Corrections**. Les entrées affichées dépendent de vos privilèges et de votre plateforme.
 
 | Entrée du menu | Rôle | Pour qui |
 |---|---|---|
@@ -17,7 +17,7 @@ Ces pages sont regroupées dans le menu **Corrections**. Les entrées affichées
 
 Les pages **Harmonisation des doubles corrections**, **Équité des correcteurs** et **Péréquation** ne sont pas des entrées du menu : elles s'ouvrent depuis le [tableau de bord d'une campagne](#tableau-de-bord).
 
-Le menu **Scanner des copies**, lorsqu'il est proposé sur votre plateforme, sert à importer les copies d'un examen papier (voir [Scanner des copies papier](#scanner-des-copies)). L'entrée **Jurys** n'est proposée que sur ces mêmes plateformes.
+Le menu **Scanner des copies**, lorsqu'il est proposé sur votre plateforme, sert à importer les copies d'un examen papier (voir [Scanner des copies papier](#scanner-des-copies)). Les entrées **Correcteurs**, **Campagnes de correction** et **Jurys** ne sont proposées que sur les plateformes dédiées ; sur les autres plateformes, le menu ne comporte que l'entrée **Corrections**.
 
 
 ## Rôles {#roles}
@@ -57,6 +57,7 @@ Le panneau de filtres propose une **recherche** et trois filtres.
 - **À noter** (par défaut) — les tests dont au moins une réponse reste à noter ;
 - **Notée** — les tests ayant un correcteur et sur lesquels il ne reste rien à noter. Pour un correcteur, une copie est notée dès qu'il a enregistré sa propre notation ;
 - **À harmoniser** — les copies en double correction dont les deux notations sont enregistrées et qui attendent leur note (voir [Harmoniser les doubles corrections](#harmonisation)) ;
+- **Notation en échec** — les copies dont la notation automatique par l'IA a échoué (voir [Notation IA en échec](#notation-en-echec)) ;
 - **Tous les statuts de notation**.
 
 Un test noté par un superviseur sans avoir été attribué garde ce superviseur comme correcteur : il se retrouve ainsi parmi les tests notés.
@@ -71,11 +72,11 @@ Un test noté par un superviseur sans avoir été attribué garde ce superviseur
 - **Par groupe** — les candidats d'un groupe ou d'un sous-groupe.
 - **Par campagne** — les copies d'une [campagne de correction](#campagnes) ; un correcteur ne se voit proposer que les campagnes dont une copie lui est attribuée.
 
-Les sélecteurs **Scan** et **Test** ne proposent que ceux qui ont au moins une copie du statut de notation choisi. Chaque changement recharge la liste, et vos filtres sont conservés lorsque vous revenez sur la page.
+Les sélecteurs **Scan** et **Test** ne proposent que ceux qui ont au moins une copie du statut de notation choisi ; un correcteur ne s'y voit proposer que les scans et les tests dont une copie lui est attribuée. Chaque changement recharge la liste, et vos filtres sont conservés lorsque vous revenez sur la page.
 
 ### Colonnes de notes
 
-Avec un statut autre que **À noter**, le tableau affiche les notes :
+Avec un statut autre que **À noter** et **Notation en échec**, le tableau affiche les notes :
 
 - un **correcteur** voit **Ma note** (avec la mention *brouillon* tant qu'elle n'est pas enregistrée définitivement), la **Note de l'autre correcteur** de son binôme une fois leur lot terminé (voir [Noter en binôme](#noter-en-binome)), et la **Note finale** ;
 - un **superviseur**, ou un administrateur autorisé à consulter les notes des autres, voit la **Note du 1er correcteur**, la **Note du 2e correcteur**, leur **Moyenne** et la **Note finale**.
@@ -105,6 +106,19 @@ Si vous sélectionnez plusieurs correcteurs ou binômes, les copies sont répart
 ### Ouvrir une copie
 
 L'icône **Noter** en bout de ligne ouvre l'écran de notation sur la première question à corriger. Elle est proposée au correcteur attribué, aux membres du binôme attribué et aux superviseurs. En double correction, une fois toutes vos notations enregistrées, elle devient **Voir la notation** (icône en forme d'œil). Sur un test noté dont le résultat est établi, l'icône devient **Analyse** et ouvre le détail des réponses.
+
+### Notation IA en échec {#notation-en-echec}
+
+Lorsque la notation automatique d'une question par l'IA échoue, la copie reste sans note tant que la notation n'est pas relancée ou reprise à la main. Sauf si une autre de ses réponses attend un correcteur, elle ne figure plus parmi les copies **À noter** : elle est listée avec le statut de notation **Notation en échec**, proposé à tous les administrateurs de la page.
+
+Sous les autres statuts, une alerte affichée sous le titre de la page indique le nombre de copies dont la notation automatique a échoué ; son lien **Voir ces copies** ouvre la liste sur le statut **Notation en échec**. Le titre de la page rappelle alors le nombre de copies dont la notation a échoué.
+
+Avec ce statut, deux actions sont possibles :
+
+- **Relancer la notation** — l'icône **Relancer la notation** en bout de ligne remet la notation de la copie dans la file de traitement. Le bouton **Relancer toutes les notations en échec** de la barre d'actions fait de même pour toutes les copies en échec de votre compte, quels que soient les autres filtres. Les copies relancées quittent la liste ; elles y reviennent si la notation échoue de nouveau.
+- **Noter manuellement** — l'icône **Noter manuellement**, proposée aux administrateurs disposant du droit de saisir des notes, vous confie la copie : ses réponses en attente de notation par l'IA deviennent des réponses à noter à la main, vous devenez son correcteur si elle n'en avait pas, et elle rejoint les copies **À noter**. La notation automatique n'est alors plus relancée.
+
+Sur l'écran de notation, une question ainsi reprise garde sa grille s'il s'agit d'une question à soumission manuelle ; sinon elle n'a pas de grille : le volet indique **La notation automatique de cette question a échoué** et vous invite à saisir sa note avec le bouton **Modifier la notation**.
 
 
 ## Noter une copie {#noter}
@@ -206,7 +220,7 @@ Une copie est corrigée **deux fois** lorsqu'elle est attribuée à un **binôme
 
 ### Constituer les binômes {#binomes}
 
-Accédez à la page via le menu **Corrections → Correcteurs** (réservée aux superviseurs). Un binôme associe deux administrateurs disposant du droit de saisir des notes.
+Accédez à la page via le menu **Corrections → Correcteurs** (réservée aux superviseurs, sur les plateformes dédiées). Un binôme associe deux administrateurs disposant du droit de saisir des notes.
 
 ![Page "Correcteurs" — tableau des binômes de correcteurs.](img/06-binomes-correcteurs.png)
 
@@ -288,7 +302,7 @@ Dans tous les cas, le test passe au statut **Terminé** dès que plus aucune ré
 
 Une **campagne de correction** organise la correction d'une épreuve : elle réunit les copies issues de scans, de sessions ou de groupes, puis sert à les répartir entre les correcteurs et les binômes, à suivre les échéances, à harmoniser les notes et à réunir le jury. Une copie qui n'appartient à aucune campagne se corrige simplement depuis la page [Corrections](#a-corriger), par un correcteur seul.
 
-Accédez à la page via le menu **Corrections → Campagnes de correction** (réservée aux gestionnaires de campagnes). Le tableau indique, pour chaque campagne, son **nom**, son **épreuve**, le nombre de **copies**, le **jury**, les deux **dates butoirs** et la **phase**. Les icônes de fin de ligne ouvrent le **tableau de bord**, la modification et la suppression. La liste est exportable vers Excel.
+Accédez à la page via le menu **Corrections → Campagnes de correction** (réservée aux gestionnaires de campagnes, sur les plateformes dédiées). Le tableau indique, pour chaque campagne, son **nom**, son **épreuve**, le nombre de **copies**, le **jury**, les deux **dates butoirs** et la **phase**. Les icônes de fin de ligne ouvrent le **tableau de bord**, la modification et la suppression. La liste est exportable vers Excel.
 
 ### Créer une campagne {#creer-une-campagne}
 
@@ -446,7 +460,9 @@ Dans l'onglet **Import**, glissez-déposez les copies dans la zone prévue. Les 
 
 Les copies sont traitées en arrière-plan : le bouton **Voir les copies en cours d'importation** en suit l'avancement. Une archive **ZIP** est extraite en arrière-plan elle aussi : elle apparaît d'abord comme « archive en cours d'extraction », puis ses copies rejoignent les copies en cours d'importation. Si une archive est refusée, ne peut pas être extraite ou contient des fichiers ignorés, l'encadré **Archives ZIP importées : points à vérifier** vous le signale.
 
-Le tableau **Copies déjà importées** liste les copies rattachées à un candidat, avec une recherche, une pagination et un lien pour afficher chaque copie. Lorsque le scan attribue les copies par identifiant, la première colonne affiche l'identifiant lu sur la copie. Un message rappelle le nombre de copies qui n'ont pas pu être attribuées et vous renvoie vers l'onglet **Réconciliation**.
+Lorsque le traitement de certaines copies a échoué pendant leur importation — lecture de la copie, attribution au candidat ou lecture des réponses —, le bloc **Copies dont l'importation a échoué** apparaît sous la zone de dépôt. Il liste ces copies avec leur nom de fichier, leur date et l'icône **Afficher la copie**. L'icône **Relancer** en bout de ligne remet la copie dans la file d'importation : elle rejoint alors les copies en cours d'importation. Une copie dont le fichier n'a pas été retrouvé porte la mention **Fichier introuvable : relance impossible** : importez-la de nouveau.
+
+Le tableau **Copies déjà importées** liste les copies rattachées à un candidat, avec une recherche, une pagination et, en bout de ligne, l'icône **Afficher la copie**. Lorsque le scan attribue les copies par identifiant, la première colonne affiche l'identifiant lu sur la copie. Un message rappelle le nombre de copies qui n'ont pas pu être attribuées et vous renvoie vers l'onglet **Réconciliation**.
 
 ### Réconcilier copies et candidats {#reconciliation}
 

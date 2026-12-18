@@ -30,6 +30,7 @@ La plateforme accepte les extensions suivantes :
 | PDF | `pdf` |
 | Données | `yml`, `pbix` (Power BI) |
 | Archive | `zip` |
+| Profil colorimétrique | `icc` (profil ICC) |
 
 Les fichiers dont l'extension n'est pas dans cette liste sont **rejetés côté navigateur**, avant même l'envoi au serveur.
 
@@ -64,7 +65,7 @@ Sur la fiche d'édition, l'écran est divisé en deux colonnes :
 - L'**identifiant** de l'aide visuelle, affiché en haut.
 - **Sujet** — en lecture seule (défini à la création).
 - **Langue** — en lecture seule (définie à la création).
-- **Type** — la façon dont l'aide est présentée au candidat : **Image** (dans le texte), **Image avec loupe** (s'ouvre au clic), **Document de référence** (document intégré ou proposé sous forme de lien), **Clavier** (image de clavier, non rattachée à un sujet).
+- **Type** — la façon dont l'aide est présentée au candidat : **Image** (dans le texte), **Image avec loupe** (s'ouvre au clic), **Document de référence** (document intégré, ou proposé sous forme de lien ou de bouton de téléchargement), **Clavier** (image de clavier, non rattachée à un sujet).
 - **Nom** — libellé interne. **Attention** : le nom est **simplifié** à l'enregistrement (espaces remplacés par des tirets, accents retirés, etc.) ; il devient aussi le **nom de fichier** stocké, ce qui le rend visible des candidats s'ils inspectent la page. Restez sobre.
 - Une ligne d'information indique **où l'aide visuelle est utilisée** : *« Cette aide visuelle n'est utilisée dans aucune question. »* si vide, ou la liste des identifiants de questions qui la référencent.
 
@@ -72,7 +73,7 @@ Sur la fiche d'édition, l'écran est divisé en deux colonnes :
 
 **Colonne de droite — Contenu** :
 
-Une zone de dépôt indique *« Déposez ici l'image ou le document PDF »* / *« Cliquez pour sélectionner un fichier sur votre ordinateur »*.
+Une zone de dépôt indique *« Déposez ici l'image ou le document (PDF, Office, profil ICC…) »* / *« Cliquez pour sélectionner un fichier sur votre ordinateur »*.
 
 - **Glissez-déposez** le fichier dans la zone, ou
 - **Cliquez** sur la zone pour ouvrir le sélecteur de fichier de votre système.
@@ -81,7 +82,7 @@ Le **nom** et le **type** doivent être renseignés avant le téléversement, fa
 
 - Pour une **image**, vous voyez la vignette.
 - Pour un **PDF**, un aperçu intégré.
-- Pour les autres formats (Office, archive…), seul un lien **Visualiser le fichier** est affiché ; il ouvre le fichier dans un nouvel onglet.
+- Pour les autres formats (Office, archive, profil ICC…), seul un lien **Visualiser le fichier** est affiché ; il ouvre le fichier dans un nouvel onglet.
 
 Un bouton **Supprimer le contenu** sous l'aperçu retire le fichier tout en conservant l'enregistrement.
 
@@ -90,7 +91,7 @@ Un bouton **Supprimer le contenu** sous l'aperçu retire le fichier tout en cons
 
 ## Utiliser une aide visuelle dans une question {#utiliser-dans-une-question}
 
-Côté éditeur de questions, la zone de **recherche d'aides visuelles** à droite liste les aides du sujet et de la langue de la question : saisissez au moins trois caractères du nom, puis cliquez sur l'aide pour insérer sa **balise de référence** dans l'énoncé ou dans une réponse. Le rendu côté candidat remplace la balise par l'image ou le document.
+Côté éditeur de questions, la zone de **recherche d'aides visuelles** à droite liste les aides du sujet et de la langue de la question : saisissez au moins trois caractères du nom, puis cliquez sur l'aide pour insérer sa **balise de référence** dans l'énoncé ou dans une réponse. Le rendu côté candidat remplace la balise par l'image ou le document. Un **document de référence** inséré dans un texte (PDF, fichier Office, profil ICC…) y apparaît sous la forme d'un **bouton de téléchargement** portant le nom du fichier.
 
 Une aide visuelle peut être référencée par :
 

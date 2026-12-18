@@ -6,9 +6,11 @@ layout: admin-manual
 
 A **test session** is a time window (start date and time, end date and time) during which your candidates may start their test. It is the main tool to **frame** a test: proctored in person, scheduled on a precise slot, or simply protected by a code shared on the day.
 
+Open this page through the **Parameters → Test Sessions** menu.
+
 ![Main "Session management" page](img/01-liste-sessions.png)
 
-The **Test session management** page lists all the sessions defined on your account. Each row shows the **ID**, the **name**, the **start date**, the **end date** and the **session code** (if any). If live proctoring is available on your account, a **Live proctoring** column flags live-proctored sessions with a camera icon. A **Paused** pill next to the name indicates a [paused](#pause-and-resume-a-session) session. At the end of the row, buttons let you edit the session, [display its candidates](#session-candidates), pause it, draw up its [minutes](#session-minutes) and delete it, depending on the state of the session and your privileges.
+The **Test session management** page lists all the sessions defined on your account. Each row shows the **ID**, the **name**, the **start date**, the **end date** and the **session code** (if any). If live proctoring is available on your account and you are allowed to see every live-proctored session, a **Live proctoring** column flags live-proctored sessions with a camera icon. A **Paused** pill next to the name indicates a [paused](#pause-and-resume-a-session) session. At the end of the row, buttons let you edit the session, [display its candidates](#session-candidates), pause it, draw up its [minutes](#session-minutes) and delete it, depending on the state of the session and your privileges.
 
 > 💡 **Default display** — The platform displays by default the **current** sessions and those **ended less than 3 months ago**. Older sessions remain in the database but are hidden from the list. The display options at the bottom of the filter panel let you include older sessions or hide past sessions.
 
@@ -24,6 +26,8 @@ You can also **assign an entire group** to a session in a single action from the
 
 > 💡 **Without a session** — A registration **without a session** means the candidate can start their test at any time once they have received their invitation. Sessions are therefore only useful if you want to **frame** the attempt in time.
 
+> ⚠️ **Mandatory session** — On some accounts, every test must be attached to a session: a registration without a session is refused there with the message *"This test must be associated with a session"*.
+
 
 ## Create a session {#create-a-session}
 
@@ -38,8 +42,8 @@ You can also **assign an entire group** to a session in a single action from the
     - **Description** — label that will appear in the list (column *Session Name*) and in the candidate registration form. Choose a meaningful name ("Promotion 2026 — session of 03/14").
     - **Session Code** (optional) — password that the candidates will have to enter to start their test. To be communicated **only on the day of the session**. The regeneration button to the right of the field suggests a random code.
     - **Session Date** (start of the session) and **End Date** — window during which the tests attached to this session can be started. Enter using the `DD/MM/YY HH:MM` format.
-    - **Live proctoring** (switch, optional) — only shown if your account uses Isograd remote proctoring. Turn it on so that the proctors can follow the candidates' camera and screen **in real time** during the session (see [Live proctoring](/ai/en/proctoring/#live-proctoring)). The **Proctoring profile** field (mandatory) then appears: choose an Isograd remote proctoring profile **with video recording**. This profile is **imposed on every test** registered on the session.
-    - **Proctors** (optional) — the administrators of the account holding the *Proctor test sessions live* privilege who supervise the session. Once the session is over, they generate and sign its [minutes](#session-minutes); when the session is proctored live, they also watch the candidates in real time. This field is offered for every session, proctored live or not.
+    - **Live proctoring** (switch, optional) — only shown if your account uses Isograd remote proctoring and you are allowed to see every live-proctored session. Turn it on so that the proctors can follow the candidates' camera and screen **in real time** during the session (see [Live proctoring](/ai/en/proctoring/#live-proctoring)). The **Proctoring profile** field (mandatory) then appears: choose an Isograd remote proctoring profile **with video recording**. This profile is **imposed on every test** registered on the session.
+    - **Proctors** (optional) — appears, like the profile, when the **Live proctoring** switch is on: the administrators of the account holding the *Proctor test sessions live* privilege who watch the candidates in real time during the session. A session that is not proctored live has no proctors.
 
 3. Click **Save**. The session appears immediately in the table.
 
@@ -52,9 +56,9 @@ You can also **assign an entire group** to a session in a single action from the
 
 ## Edit a session {#edit-a-session}
 
-1. On the session's row, click the **Edit** icon (pencil) at the end of the row. The edit window opens, pre-filled with the current values.
+1. On the session's row, click the **Edit** icon (pencil) at the end of the row. The edit window opens, pre-filled with the current values. This icon is only offered to administrators allowed to edit sessions.
 
-2. Adjust the desired fields (name, code, dates, proctors, live proctoring). Turning **Live proctoring** off removes the profile imposed by the session; the proctors are kept.
+2. Adjust the desired fields (name, code, dates, proctors, live proctoring). Turning **Live proctoring** off removes the profile imposed by the session as well as its proctors.
 
 3. Click **Save**.
 
@@ -76,7 +80,7 @@ An unexpected event during an exam (network outage, evacuation, incident in the 
 
 ![Session in progress with the "Pause" button](img/06-session-en-cours.png)
 
-The **Pause Session** button (pause icon) only appears at the end of the row for a session **in progress**, that is between its start date and its end date, and only if you have the write privilege on sessions.
+The **Pause Session** button (pause icon) only appears at the end of the row for a session **in progress**, that is between its start date and its end date, and only if you are allowed to edit sessions or to draw up session minutes.
 
 ### Pause
 
@@ -129,9 +133,9 @@ The **Refresh** button reloads the lists without closing the window.
 
 ## Session minutes {#session-minutes}
 
-Once the session is **over** (end date passed), a proctor can draw up its **minutes**: a PDF document that summarises how the session went and that they **sign electronically** with a code received by email.
+Once the session is **over** (end date passed), an entitled administrator can draw up its **minutes**: a PDF document that summarises how the session went and that they **sign electronically** with a code received by email.
 
-The minutes button appears at the end of the row of a finished session for the **proctors of the session** (the *Proctors* field of the form) and for administrators entitled to draw up the minutes of every session. Its look reflects the state of the minutes:
+The minutes button appears at the end of the row of a finished session for administrators **entitled to draw up session minutes**; being a proctor of the session is not enough. Its look reflects the state of the minutes:
 
 - **Generate the session minutes** — no minutes have been generated yet.
 - **View the session minutes (to be signed)** — the minutes are generated, awaiting signature.
@@ -159,7 +163,7 @@ The minutes button appears at the end of the row of a finished session for the *
 As long as the minutes are not signed, the window also offers:
 
 - **Download the PDF** — the document then carries the mention *Draft, not signed*.
-- **Get a new code** — sends a new code to the logged-in administrator; another proctor of the session can thus sign instead of the one who generated the minutes.
+- **Get a new code** — sends a new code to the logged-in administrator; another entitled administrator can thus sign instead of the one who generated the minutes.
 - **Edit and generate again** — reopens the generation window with your observations, to draw up the minutes again from the current data. The codes already sent are no longer valid.
 
 > ⚠️ **Signed minutes are final** — Once signed, the minutes can no longer be modified or generated again: only the PDF download remains. The signature records the signer's name and email, the date and a fingerprint of the document.
@@ -171,7 +175,7 @@ The signature code is valid for **30 minutes**. After five wrong entries, it is 
 
 ### Delete a single session
 
-1. On the session's row, click the **Delete** icon (trash can).
+1. On the session's row, click the **Delete** icon (trash can), offered to administrators allowed to edit sessions.
 
     ![Delete confirmation](img/04-confirmation-suppression.png)
 

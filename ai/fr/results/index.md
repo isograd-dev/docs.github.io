@@ -17,7 +17,7 @@ Chaque ligne du tableau représente **un test inscrit à un candidat**. Les colo
 | **Groupe** | Le groupe auquel appartient le candidat. |
 | **Nom** / **Prénom** | Identité du candidat. |
 | **Test** | Nom du sujet et type de test (évaluation, certification, positionnement). |
-| **Résultat** | Score obtenu (selon le statut). Si le test n'est pas terminé, affiche *« Pas encore de résultat »*. Pour les tests à correction manuelle en attente, cette colonne devient **Correcteur**. |
+| **Résultat** | Score obtenu (selon le statut). Si le test n'est pas terminé, affiche *« Pas encore de résultat »*. Lorsque le test comporte des critères de réussite, une pastille **Réussi** ou **Échoué** suit le score (elle figure aussi dans l'export Excel et sous la jauge de la page de résultat). Pour les tests à correction manuelle en attente, cette colonne devient **Correcteur**. |
 | **Protocole** | Pour un test surveillé terminé ou en attente de notation, le statut de vérification du protocole de surveillance (en cours de vérification, validé, invalide). Vide pour un test non surveillé. |
 
 Le tableau s'adapte au filtre **Statut des tests** : une colonne **Date de passage** s'ajoute pour les tests terminés, une colonne **Date de création** pour les tests à passer ou en cours. Le commutateur **Statut du certificat** ajoute la colonne du même nom.
@@ -58,7 +58,7 @@ Le filtre **Statut des tests** propose plusieurs valeurs qui correspondent aux �
 - **En attente de notation** — pour les tests comportant des questions à correction manuelle (rédaction, document déposé, copie scannée), le test est soumis mais nécessite l'intervention d'un correcteur.
 - **Annulé** — l'inscription a été annulée avant que le candidat passe le test. Le crédit est restitué au compte.
 
-> 💡 **« En attente de notation »** — Quand vous filtrez sur ce statut, la colonne **Score** est remplacée par **Correcteur** : c'est l'administrateur ou le binôme en charge de la correction (ou **IA** tant qu'une notation par l'IA est en cours). Voir [Noter un test](#noter-un-test) ci-dessous.
+> 💡 **« En attente de notation »** — Quand vous filtrez sur ce statut, la colonne **Résultat** est remplacée par **Correcteur** : c'est l'administrateur ou le binôme en charge de la correction (ou **IA** tant qu'une notation par l'IA est en cours). Voir [Noter un test](#noter-un-test) ci-dessous.
 
 
 ## Actions sur une ligne {#actions-sur-une-ligne}
@@ -68,7 +68,7 @@ Les boutons d'action visibles en bout de ligne dépendent du statut du test et d
 - **Analyse** — sur un test terminé, ouvre la page de résultat du candidat (voir [Voir le détail d'un résultat](#voir-le-detail-d-un-resultat)).
 - **Noter** (icône évaluation) — pour les tests en attente de notation, ouvre l'écran de notation (voir [Correction des copies](/ai/fr/grading/#noter)).
 - **Voir la notation** (icône œil) — remplace **Noter** en double correction, une fois que vous avez soumis votre notation de toutes les questions en attente : le test ne s'ouvre plus qu'en lecture seule pour vous.
-- **Attribuer le test à un correcteur** (icône silhouette) — pour les tests en attente de notation, affecte le test à un correcteur ou à un binôme de correcteurs de votre compte.
+- **Attribuer la copie à un correcteur** (icône silhouette) — pour les tests en attente de notation, affecte la copie à un correcteur de votre compte.
 - **Télécharger le certificat bundle** (icône diplôme) — sur un bundle de certifications terminé, à la place du bouton **Analyse** : ouvre le certificat PDF du bundle.
 
 ![Voir le détail d'un résultat](img/03-detail-resultat.png)
@@ -96,6 +96,8 @@ Quand vous cliquez sur l'une des actions ci-dessus, une fenêtre s'ouvre vous pe
 - Le **test** concerné (si le groupe a passé plusieurs sujets différents).
 - La **langue** du rapport.
 - La **période** (date de début / fin) — restreint aux tests passés dans cet intervalle.
+
+Pour les rapports de progression, la fenêtre demande à la place le **Test initial** et le **Test final**, chacun avec sa propre période ; les deux sont obligatoires.
 
 Validez, et le rapport est généré. Pour les opérations longues (rapports de masse), la plateforme affiche un message *« Votre demande a bien été prise en compte. Vous recevrez un email dans moins de 24h. »* et le fichier vous est expédié dès qu'il est prêt.
 
@@ -145,7 +147,9 @@ Les tests qui contiennent des **questions à correction manuelle** (rédaction, 
 Depuis la page des résultats, vous pouvez :
 
 - **Noter** un test en attente — l'icône **Noter** en bout de ligne ouvre l'écran de notation. Elle est proposée au correcteur attribué au test, aux deux membres du binôme attribué au test et aux administrateurs habilités à corriger les copies des autres correcteurs.
-- **Attribuer un test à un correcteur** — l'icône correspondante ouvre une fenêtre avec deux listes, **Correcteur** et **Binôme de correcteurs** : un test est confié à l'un ou à l'autre, choisir dans une liste vide l'autre. Le bouton **Attribuer** valide. Les listes sont alimentées lorsque le tableau est filtré sur le statut **En attente de notation** ; la liste des binômes n'apparaît que si votre compte en a défini. Cette icône est réservée aux administrateurs habilités à corriger les copies des autres correcteurs.
+- **Attribuer la copie à un correcteur** — l'icône correspondante ouvre une fenêtre où vous choisissez le **Correcteur** ; le bouton **Attribuer** valide. La liste est alimentée lorsque le tableau est filtré sur le statut **En attente de notation**. Cette icône est réservée aux administrateurs habilités à corriger les copies des autres correcteurs. Elle n'apparaît pas sur une copie à harmoniser ni sur une copie rattachée à une campagne de correction : l'attribution, y compris à un binôme, se fait alors depuis le module de correction — voir [Correction des copies](/ai/fr/grading/).
+
+Ni **Noter** ni **Attribuer** ne sont proposés tant qu'un test attend seulement sa notation par l'IA.
 
 L'attribution en masse, la notation avec la grille, l'annotation des copies PDF, la double correction et son harmonisation se font depuis le menu **Corrections** : voir le chapitre [Correction des copies](/ai/fr/grading/).
 

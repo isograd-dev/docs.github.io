@@ -26,6 +26,8 @@ The table shows the following columns:
 | **Status** | Editorial state of the question — see [Question statuses](#question-statuses). |
 | **Responsible person** | Administrator in charge of the question. |
 
+> 💡 **Choosing the displayed columns** — The gear button **Columns to display**, in the header of the action-button column, opens the list of the table's columns: untick the ones you want to hide, or use **Select all** to show or hide them all at once. Your choice is remembered in your browser: it is kept from one visit to the next on this computer, but does not follow you to another browser.
+
 > ⚠️ **No subject yet?** — If no subject is available to you, the page opens a dialog *"No subject available"*: you must create at least one subject before creating questions. The dialog's button takes you to the **Subjects** page.
 
 
@@ -124,10 +126,21 @@ Each row of the table presents several action buttons at the end of the row:
 The action bar at the top of the page offers:
 
 - **Add an item** — opens a dialog asking for the **subject**, the **answer type** and the **language**, then creates the question and opens the editor.
+- **Actions on selection** — menu shown to administrators allowed to modify other authors' questions, see [Actions on selection](#actions-on-selection).
 - **Import an item file** — see [Import questions](#import-questions) below.
 - **Export to YML** — downloads the questions currently filtered as a YAML file (up to 500 questions; beyond 100 questions the download is a zip archive split into parts). Useful for backups or for working on questions with an AI assistant. The YAML file also carries each question's **difficulty** (*Easy*, *Medium* or *Hard*).
 - **Print item list** — generates a PDF of the questions displayed in the table, i.e. the current page of the filtered list (100 questions at most).
 - **Export to Excel** — see [Export to Excel](#export-to-excel).
+
+
+## Actions on selection {#actions-on-selection}
+
+The **Actions on selection** menu of the action bar is shown to administrators allowed to modify other authors' questions. Its actions apply to **every question of the filtered list** — across all pages, not to ticked rows: always filter the list before running them.
+
+- **Unlock** — after confirmation, unlocks the questions of the filtered list that are in *Production* status, just as unlocking a question from the editor does. Questions that are not in Production are skipped. The action is refused if the filtered list holds more than 500 questions.
+- **Delete** — deletes the questions of the filtered list, after the confirmation message "Do you really want to delete the selected items? This action cannot be undone.". The action is refused if the filtered list holds more than 500 questions. A window then reports the outcome question by question: a question that cannot be deleted (for example because it is used in the fixed question list of a test) is reported and kept.
+
+> ⚠️ **Irreversible deletion** — Check the number of questions shown in the page title before confirming: all of those questions will be deleted.
 
 
 ## Import questions {#import-questions}
@@ -149,12 +162,14 @@ Import lets you create several questions in a single operation.
 
 > 💡 **YAML files** — Switch on **YML file** in the window to import a YAML document instead of an Excel file, for example one produced with an AI assistant following the platform's question format. The YAML importer handles every answer type. When the document states a difficulty, it is applied to the question's **Difficulty** field — only if the question is not calibrated; the difficulty of a calibrated question is never changed by an import. A question already in *Production* cannot be overwritten by an import.
 
-All imported questions start in **Draft** status.
+> 💡 **Updating existing questions** — A YAML document can be declared in update mode: instead of creating questions, the import then rewrites the existing questions designated by their unique identifier, as found in a file obtained with **Export to YML**. The subject, language and answer type must match those of the question; its status is kept.
+
+All questions created by an import start in **Draft** status.
 
 
 ## Export to Excel {#export-to-excel}
 
-The **Export to Excel** button in the action bar generates an `.xlsx` file listing every question currently filtered, including their domains. Handy for reference-base audits, editorial reviews, or sharing with external contributors.
+The **Export to Excel** button in the action bar generates an `.xlsx` file listing the questions currently filtered (2,000 rows at most), including their domains. Handy for reference-base audits, editorial reviews, or sharing with external contributors.
 
 
 ## Preview a question {#preview-a-question}

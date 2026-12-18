@@ -25,6 +25,8 @@
       anchor: link
     - title: Cliquer sur zone
       anchor: click-in-area
+    - title: Cliquer dans un texte
+      anchor: click-in-text
     - title: Soumission manuelle
       anchor: manual-marking
     - title: Test de saisie
@@ -51,6 +53,8 @@
       anchor: actions-sur-une-ligne
     - title: Barre d'actions
       anchor: actions-de-masse
+    - title: Actions sur la sélection
+      anchor: actions-sur-la-selection
     - title: Importer des questions
       anchor: importer-des-questions
     - title: Exporter vers Excel

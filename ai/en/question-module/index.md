@@ -10,18 +10,18 @@ If you are a client account administrator (managing candidates, sessions, result
 
 ## Reaching the module
 
-After logging in, you land in the **candidate module** (dashboard, candidates, results). To switch to the Question Module, open the module switch cards at the bottom of the left menu and click **Item management**. The **Candidate Management** card takes you back. The module is available to administrators holding the question-reading privilege.
+After logging in, you land in the **candidate module** (dashboard, candidates, results). To switch to the Question Module, open the module switch cards at the bottom of the left menu and click **Item management**. The **Test taking management** card takes you back. The module is available to administrators holding the question-reading privilege.
 
 The left menu of the Question Module has the following entries:
 
 | Menu | Contents |
 |---|---|
-| **Items** | The question list, and a submenu **Response scales**. |
+| **Items** | The question list, and the submenus **Response scales** and **Linked questions** (questions of a subject and language that have no linked question in another subject and another language). |
 | **Subjects** | The subject list. |
 | **Tags** | Submenu **Item sets** and **Domains**. |
-| **Tests** | The list of tests built from your questions. Shown to administrators holding the test-reading privilege. |
 | **Visual aids** | Images and reference documents shared between questions. |
-| **System** | **Select an AI** — choose the AI model used by the assistance features. |
+| **Tests** | The list of tests built from your questions. Shown to administrators holding the test-reading privilege. |
+| **System** | **Select an AI** — choose the AI model used by the assistance features. Offered only when AI features are enabled on your account. |
 
 > 💡 **Interface wording** — On the English interface, questions are called **items** ("Item management", "Item sets"). This manual uses the word *question* throughout.
 

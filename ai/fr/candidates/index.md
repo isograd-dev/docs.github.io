@@ -10,6 +10,8 @@ Ce chapitre couvre l'ensemble du cycle de vie d'un candidat sur la plateforme To
 
 La page **Gestion des candidats** se présente sous la forme d'un tableau listant l'ensemble de vos candidats. Les filtres en haut de page permettent de restreindre l'affichage (recherche libre, appartenance à un groupe ou sous-groupe, candidats ayant un test à passer, affichage du statut de connexion, inclusion des archivés). Les actions principales — ajouter un candidat, importer un fichier, appliquer une action de groupe, exporter vers Excel — se trouvent dans la barre d'actions en haut du tableau.
 
+Accédez à cette page via le menu **Candidats → Candidats**. Les boutons **Ajouter un candidat** et **Importer un fichier de candidats** n'apparaissent que si vous êtes autorisé à créer et modifier des candidats.
+
 
 ## Ajouter un candidat {#ajouter-un-candidat}
 
@@ -33,7 +35,7 @@ Cette procédure permet de créer un candidat individuellement. Pour ajouter plu
     - **Adresse mail** — adresse à laquelle le candidat recevra ses invitations et accédera à son espace.
     - **Langue** — langue du candidat, présélectionnée ensuite lors de ses inscriptions aux tests.
 
-    Selon les options de votre compte, le formulaire propose aussi d'autres champs, par exemple **Temps supplémentaire** ou **Identifiant externe**.
+    Le formulaire propose aussi le **Temps supplémentaire** accordé au candidat et l'option **Peut rencontrer des difficultés visuelles**. Selon les options de votre compte, d'autres champs s'ajoutent, par exemple l'**Identifiant externe**, la date de naissance ou l'option **Peut interrompre les certifications**.
 
 4. Cliquez sur **Enregistrer**. Le candidat est créé et vous êtes automatiquement redirigé vers sa fiche d'inscription aux tests.
 
@@ -106,7 +108,7 @@ Lorsque des copies d'examen sont corrigées de façon **anonyme**, chaque copie 
 
 Comme pour l'import de candidats, chaque import se déroule en **deux temps** : un **aperçu** qui n'enregistre rien, puis la confirmation.
 
-> 💡 **Disponibilité** — Le menu **Candidats anonymes** n'apparaît que sur les plateformes qui disposent du module de correction de copies scannées. Les copies elles-mêmes s'importent depuis ce module — voir [Scanner des copies papier](/ai/fr/grading/#scanner-des-copies).
+> 💡 **Disponibilité** — Le menu **Candidats anonymes** n'apparaît que sur les plateformes qui disposent du module de correction de copies scannées. Les copies elles-mêmes s'importent depuis ce module — voir [Scanner des copies papier](../grading/#scanner-des-copies).
 
 ### Importer un fichier d'identifiants {#importer-des-identifiants}
 
@@ -200,7 +202,7 @@ Sous la barre de boutons, le **tableau des tests planifiés** liste toutes les i
 
 3. Complétez, selon les options de votre compte :
 
-    - **Session** — rattache l'inscription à une session de passage existante (**Pas de session associée** par défaut). L'entrée **Créer une session...** vous emmène directement sur la création d'une session ; sur certains comptes, la session est obligatoire.
+    - **Session** — rattache l'inscription à une session de passage existante (**Pas de session associée** par défaut). L'entrée **Créer une session...** vous emmène directement sur la création d'une session ; sur certains comptes, la session est obligatoire : sans session, l'inscription est refusée avec le message *« Le test doit nécessairement être associé à une session »*.
     - **Profil de surveillance** — **Pas de surveillance** ou l'un de vos [profils de surveillance](../proctoring/) (plein écran, surveillance à distance…). Pour une **certification**, le profil par défaut de votre compte est présélectionné ; si la surveillance à distance est obligatoire sur votre compte, elle est appliquée automatiquement et un message l'indique. Si la session choisie est **surveillée en direct**, le profil de surveillance est **imposé par la session** : le sélecteur est verrouillé et le message *« Profil de surveillance imposé par la session surveillée en direct »* s'affiche.
 
 4. Cliquez sur **Inscrire** pour enchaîner une autre inscription dans la même fenêtre, ou sur **Inscrire et fermer**. Le test apparaît immédiatement dans le tableau des tests planifiés.
@@ -217,7 +219,8 @@ Chaque ligne correspond à une inscription : test, statut (en attente, démarré
 
 Les boutons d'action apparaissent au survol de la ligne :
 
-- **Supprimer** — retire l'inscription d'un test non commencé ; le crédit est restitué. Selon votre compte, la plateforme propose de notifier le candidat de l'annulation par email.
+- **Supprimer** — retire l'inscription d'un test non commencé ; le crédit est restitué. Selon votre compte, la plateforme propose de notifier le candidat de l'annulation par email. Si vous êtes autorisé à modifier les tests commencés, le bouton est aussi proposé sur un test en cours ou terminé, après la confirmation *« Ce test est en cours ou terminé. Voulez-vous réellement le supprimer ? »*.
+- **Voir** — sur un test commencé, affiche les questions auxquelles le candidat a déjà répondu.
 - **Paramètres** (test en attente) — modifie la **Session**, le **Profil de surveillance** et l'option **Désactiver la manipulation** sans supprimer l'inscription. Là aussi, une session surveillée en direct impose son profil de surveillance.
 
     ![Fenêtre "Paramètres du test"](img/13-modal-parametres-test.png)
@@ -292,7 +295,7 @@ Les groupes vous permettent d'organiser votre population de candidats (par promo
 
 ### Accéder aux groupes
 
-Depuis le menu de navigation, cliquez sur **Groupes**.
+Accédez à cette page via le menu **Candidats → Groupes**.
 
 ![Page principale des groupes](img/09-page-groupes.png)
 
@@ -315,10 +318,11 @@ La page **Gestion des groupes** affiche l'ensemble de vos groupes sous forme hi�
 
 ### Ajouter un candidat à un groupe
 
-Deux méthodes :
+Trois méthodes :
 
 - **Depuis la fiche du candidat** : cliquez sur **Modifier les détails du candidat**, puis sur le bouton **Modifier** du champ **Groupe(s)**, et ajoutez le candidat aux groupes voulus.
 - **Action de groupe** sur la liste des candidats : filtrez sur le groupe d'origine, sélectionnez les candidats, puis **Ajouter un groupe aux candidats du groupe**. Les candidats rejoignent le ou les groupes choisis sans quitter leur groupe actuel.
+- **Depuis la page des groupes** : sur la ligne du groupe, cliquez sur le bouton **Ajouter / Supprimer des candidats de ce groupe**.
 
 ### Actions de groupe
 
@@ -331,9 +335,11 @@ Une fois vos candidats organisés en groupes, le filtre **Groupe** de la page **
 - **Supprimer les candidats**.
 - **Ajouter un groupe aux candidats** — sans les retirer de leur groupe actuel.
 - **Assigner une session ou un profil de surveillance à un test** — pour un test en attente, choisissez la session et, si besoin, le profil de surveillance. Une session surveillée en direct impose son propre profil à tous les tests qui lui sont rattachés.
-- **Définir les options d'évaluation** et **Définir les options de certification** — affichage des résultats au candidat, livraison des rapports, envoi des diplômes et destinataires, appliqués à toute la sélection. Chaque entrée n'apparaît que si votre compte dispose du type de pack correspondant.
-- **Refuser le repassage (no retake)** — proposé uniquement sur les comptes où le repassage des certifications échouées est activé. Les candidats cochés (ou tous les candidats du groupe si aucun n'est coché) ne pourront plus repasser leurs certifications échouées ; les autres candidats ne sont pas modifiés. Une confirmation vous est demandée avant que l'action ne soit appliquée.
-- **Générer des badges** — émission des badges numériques Credly pour les certifications éligibles de la sélection.
+- **Définir les options d'évaluation** et **Définir les options de certification** — affichage des résultats au candidat, livraison des rapports, envoi des diplômes et destinataires, appliqués à toute la sélection. Chaque entrée n'apparaît que si votre compte dispose du type de pack correspondant et si vous êtes autorisé à modifier les paramètres des tests.
+- **Refuser le repassage (no retake)** — proposé uniquement sur les comptes où le repassage des certifications échouées est activé. Les candidats cochés (ou tous les candidats du groupe lorsque celui-ci s'étend sur plusieurs pages et que les cases ne sont pas affichées) ne pourront plus repasser leurs certifications échouées ; les autres candidats ne sont pas modifiés. Une confirmation vous est demandée avant que l'action ne soit appliquée.
+- **Générer des badges** — émission des badges numériques Credly pour les certifications éligibles de la sélection. Cette entrée n'existe pas sur les plateformes dédiées à un client.
+
+> 💡 **Entrées selon vos privilèges** — Le mot de passe temporaire, la suppression de candidats et l'ajout à un groupe exigent le droit de modifier les candidats ; l'inscription, la suppression des tests non commencés et l'assignation d'une session ou d'un profil exigent le droit de modifier les tests. Les entrées qui ne vous sont pas ouvertes n'apparaissent pas dans le menu.
 
 > 💡 **Archivage vs suppression** — L'**archivage** d'un groupe se fait depuis la page **Gestion des groupes** et est non destructif : il masque le groupe et ses candidats des listes par défaut, mais préserve l'historique des tests passés. La **suppression** des candidats est définitive — utilisez-la uniquement pour les candidats créés par erreur.
 

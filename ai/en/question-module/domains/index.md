@@ -12,7 +12,7 @@ Open the page from the menu **Tags → Domains**.
 
 The table lists every defined domain, with its **ID**, its **name**, the **subject(s)** it is attached to, its **parent** (where applicable) and its **hierarchy level** (1, 2 or 3).
 
-> 💡 **Who sees which domains?** — A main administrator sees every domain. Other administrators see only the domains whose main domain is associated with at least one subject they are authorized on: a domain that is not yet associated with any subject therefore does not appear in their list.
+> 💡 **Who sees which domains?** — Administrators who hold the privilege to see **all** subjects see every domain. Other administrators see only the domains whose main domain is associated with at least one subject they are authorized on: a domain that is not yet associated with any subject therefore does not appear in their list.
 
 
 ## Domain hierarchy {#domain-hierarchy}
@@ -52,7 +52,7 @@ Creation is a two-step process: a dialog to pick the placement, then the edit fo
 
 6. Click **Save**. The domain is created at the right level, with the right parent, and you land on its edit form.
 
-> 💡 **Pickers and the list filter** — The parent pickers only offer the domains matching the **Subject family** filter currently selected on the list. Leave that filter on its default value to see every domain.
+> 💡 **Pickers and the list filter** — When a subject is selected in the **Subject** filter of the list, the parent pickers only offer the domains associated with that subject. Leave that filter on *All subjects* to see every domain.
 
 ### Step 2 — Edit form
 
@@ -119,7 +119,7 @@ On a domain's form, the **Display items associated with this domain** button, at
 The **Filters** panel offers:
 
 - **Search** — free text on the domain's ID or name, or on the name of an associated subject.
-- **Subject family** — a technical grouping of subjects. On your platform every subject belongs to the same family, so this filter can stay on its default value.
+- **Subject** — restricts the list to the domains associated with the chosen subject (default value: *All subjects*); type a few letters in the field to find a subject. This filter also restricts the parent pickers of the creation dialog — see [Create a domain](#create-a-domain).
 
 Sorting is available by clicking the column headers, except **Associated subjects**.
 

@@ -239,5 +239,7 @@ Une fois vos modèles configurés, l'envoi à un candidat se fait depuis la page
 
 4. Cliquez sur **Envoyer**. Si l'envoi est immédiat, le candidat reçoit son email dans les secondes qui suivent.
 
+> ⚠️ **Compte de démonstration** — Un compte de démonstration est limité à **3 emails**. Au-delà, l'envoi est refusé avec un message vous invitant à contacter Isograd pour activer votre compte.
+
 Pour envoyer en masse, sélectionnez les candidats (ou un groupe) dans la liste **Gestion des candidats**, puis utilisez dans le menu des actions de groupe l'entrée **Envoyer les emails d'inscription à tous les candidats…** — la même fenêtre s'ouvre, avec en plus un choix de **Langue**, et une confirmation indiquant le nombre de messages vous est demandée avant l'envoi.
 

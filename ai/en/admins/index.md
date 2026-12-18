@@ -8,7 +8,7 @@ An **administrator** is a user with access to the administration console of your
 
 ![Main "Administrator management" page](img/01-liste-administrateurs.png)
 
-The **Administrator management** page lists all administrators created on your account. Each row indicates the **last name**, **first name**, **email address** and **date of last login attempt**. The filters at the top of the page let you narrow the list by free text or by privilege. The action buttons — **Add Administrator** and **Export to Excel** — are located in the action bar at the top of the table.
+The **Administrator management** page lists all administrators created on your account. Each row indicates the **last name**, **first name**, **email address** and **date of last login attempt**. The filters, in the **Filters** block to the left of the table, let you narrow the list by free text or by privilege. The buttons — **Add Administrator**, **Import administrators** and **Export to Excel** — are located in the **Actions** block, above the filters.
 
 Access this page via the menu **Account → Administrators**. The entry only appears in the menu if you are allowed to manage the other administrators of the account.
 
@@ -55,6 +55,22 @@ Click **Save** to confirm the creation. The new administrator appears immediatel
 > 💡 **Initial password** — No password is requested from you. The administrator will set it themselves via the **first-access link** sent to their email address. See [Send credentials](#send-credentials) to resend this link if needed.
 
 
+> ⚠️ **Maximum number of administrators** — If your pack limits the number of administrators of the account, creation is refused once that limit is reached, with a message telling you that you have reached the maximum number of administrators for your current pack.
+
+
+## Import administrators {#import-administrators}
+
+To create several administrators at once, import them from a file. The import takes place in **three stages**: choosing the file, the preview, then sending the invitations.
+
+1. On the **Administrator management** page, click **Import administrators**. The window describes the expected format: one row per administrator, with the columns **lst_nam** (last name), **fst_nam** (first name), **ema** (email address), **gen_id** (title), **lan_id** (language) and **rol_id** (role). It lists the accepted codes for the **titles**, **languages** and **roles** of your account; the **Download the template file** button provides a file ready to fill in.
+2. Select your file (Excel or CSV) in **File to import**, then click **Import**.
+3. The **Administrator import preview** page shows what will happen to each row: **Ready to import**, **Skipped** (an administrator already uses this email address) or in error, with the reason (invalid title, language or role, for example). A file is limited to **1000 administrators**: the following rows are not read. Nothing is created at this stage.
+4. Confirm the import. An administrator is created, with the privileges of its role, for each ready row; the result page shows the number of administrators created.
+5. **No email is sent during the import.** On the result page, click **Send the invitation email to the administrators created**: each new administrator receives their login link and temporary password. If some emails could not be sent, the page says so and you can send them again.
+
+> 💡 **Address already used elsewhere** — If an email address already belongs to an administrator of another environment, the row is in error: add that administrator with the **Add Administrator** button.
+
+
 ## Edit an administrator {#edit-an-administrator}
 
 1. On the **Administrator management** page, locate the row of the administrator to edit.
@@ -69,7 +85,7 @@ Click **Save** to confirm the creation. The new administrator appears immediatel
 
 4. Click **Save**. The changes are applied immediately.
 
-> 💡 **Your own account** — Your personal details, your interface language, your password and your API access tokens are managed on the **My account** page (menu **Account → My account**) — see [My account](/ai/en/account/#my-account).
+> 💡 **Your own account** — The **Edit** icon does not appear on your own row. Your personal details, your interface language, your password and your API access tokens are managed on the **My account** page (menu **Account → My account**) — see [My account](/ai/en/account/#my-account).
 
 
 ## Edit privileges {#edit-privileges}
@@ -82,7 +98,7 @@ Click **Save** to confirm the creation. The new administrator appears immediatel
 
     ![Privilege edit window](img/05-modal-privileges.png)
 
-2. The **Privilege management** window displays the privileges **by category**: choose the category in the **Privilege types** list to display its privileges. For each privilege, a check box indicates whether the administrator has it. A privilege required by another checked privilege is checked automatically and cannot be unchecked.
+2. The **Privilege management** window displays the privileges **by category**: choose the category in the **Privilege types** list to display its privileges. For each privilege, a check box indicates whether the administrator has it. A privilege required by another checked privilege is checked automatically and cannot be unchecked. You can only grant or remove privileges **that you hold yourself**: the others are greyed out, with the tooltip *"You do not hold this privilege: you can neither grant nor remove it."*, and are left unchanged when you save.
 
 3. Check or uncheck the desired privileges.
 
@@ -100,11 +116,11 @@ Some privileges are **cross-cutting**; for example *Read/write the emails of ano
 
 Two privileges relate to [live proctoring](/ai/en/proctoring/#live-proctoring): *Proctor test sessions live* makes the administrator selectable as a proctor of a session and opens the live proctoring pages to them; *See every live proctored session* (which requires the former) shows them every session of the account, not only those they proctor.
 
-> ⚠️ **Privileges and role** — Fine-grained privileges **add to** the role, they do not replace it. A Main administrator already has all privileges by default; the Privileges window is mainly used to **open up** additional access to a Group administrator.
+> ⚠️ **Privileges and role** — Fine-grained privileges **add to** the role, they do not replace it. A Main administrator already has all privileges: the **Privileges** icon does not appear on their row. The Privileges window is mainly used to **open up** additional access to a Group administrator.
 
 ### Filter by privilege
 
-The **All privileges** filter at the top of the main page lets you isolate the administrators holding a given privilege. This is useful, for example, to quickly identify the administrators who can delete candidates before reviewing their rights.
+The **Privileges** filter of the **Filters** block (set to **All privileges** by default) lets you isolate the administrators holding a given privilege. This is useful, for example, to quickly identify the administrators who can delete candidates before reviewing their rights.
 
 
 ## Disable and unlock an administrator {#disable-administrator}
@@ -123,14 +139,14 @@ Disabling **prevents an administrator from logging in**, without deleting their 
 
 > 💡 **Disabling vs deleting** — Prefer **disabling** when you want to temporarily withdraw access — for example, a colleague on extended leave. Reserve **deletion** for accounts created in error or for definitive departures: deletion is irreversible and causes loss of the event history attached to the administrator.
 
-> ⚠️ **You cannot disable yourself** — The Disable button does not appear on your own row. To transfer an account, first create a new main administrator, ask them to log in at least once, then ask them to disable your old account.
+> ⚠️ **You cannot disable yourself** — The Disable and Unlock buttons do not appear on your own row. To transfer an account, first create a new main administrator, ask them to log in at least once, then ask them to disable your old account.
 
 
 ## Reset 2FA {#reset-2fa}
 
 If two-factor authentication (2FA) is enabled on the account and an administrator has lost access to their authentication application, you can **reset their 2FA** so they reconfigure it on their next login.
 
-1. On the administrator's row, click the **Reset 2FA** icon (key icon). The reset is immediate, with no confirmation request; a message confirms it.
+1. On the administrator's row, click the **Reset 2FA** icon (key icon). A window asks you to confirm: *"Do you really want to reset this administrator's 2FA?"* Confirm; a message then confirms the reset.
 2. On their next login, the administrator will be prompted to re-scan a QR code and reconfigure their authentication application.
 
 > 💡 **Availability** — The **Reset 2FA** icon only appears if two-factor authentication is enabled for your account. If you do not see it, it means the account does not use it — there is then nothing to reset.
@@ -161,7 +177,7 @@ The **Send login details** button sends the administrator an email containing a 
 
 3. Confirm. The administrator is deleted immediately.
 
-> ⚠️ **Permanent deletion** — Unlike disabling, deletion is **irreversible**. Records attached to this administrator (for example, the private email templates they had created) become orphaned or are also deleted depending on the case. Before deleting, **prefer [disabling](#disable-administrator)** if the goal is only to cut off access.
+> ⚠️ **Permanent deletion** — Unlike disabling, deletion is **irreversible**. Items attached to this administrator are not lost: their groups and email templates are **transferred to you**, and you replace them as recipient of the credit alerts. Before deleting, **prefer [disabling](#disable-administrator)** if the goal is only to cut off access.
 
 > 💡 **You cannot delete yourself** — As with disabling, the Delete button does not appear on your own row.
 

@@ -26,6 +26,8 @@ Le tableau présente les colonnes suivantes :
 | **Statut** | État éditorial de la question — voir [Statuts d'une question](#statuts). |
 | **Personne concernée** | Administrateur en charge de la question. |
 
+> 💡 **Choisir les colonnes affichées** — Le bouton en forme d'engrenage **Colonnes à afficher**, dans l'en-tête de la colonne des boutons d'action, ouvre la liste des colonnes du tableau : décochez celles que vous voulez masquer, ou utilisez **Tout sélectionner** pour les afficher ou les masquer toutes d'un coup. Votre choix est mémorisé dans votre navigateur : il est conservé d'une visite à l'autre sur ce poste, mais ne vous suit pas sur un autre navigateur.
+
 > ⚠️ **Aucun sujet ?** — Si aucun sujet ne vous est accessible, la page ouvre une fenêtre *« Pas de sujet disponible »* : vous devez créer au moins un sujet avant de créer des questions. Le bouton de la fenêtre vous conduit à la page **Sujets**.
 
 
@@ -124,10 +126,21 @@ Chaque ligne du tableau présente plusieurs boutons d'action en fin de ligne :
 La barre d'actions en haut de la page propose :
 
 - **Ajouter une question** — ouvre une fenêtre demandant le **sujet**, le **type de réponse** et la **langue**, puis crée la question et ouvre l'éditeur.
+- **Actions sur la sélection** — menu affiché aux administrateurs autorisés à modifier les questions des autres auteurs, voir [Actions sur la sélection](#actions-sur-la-selection).
 - **Importer un fichier de questions** — voir [Importer des questions](#importer-des-questions) ci-dessous.
 - **Exporter en YML** — télécharge les questions actuellement filtrées sous forme de fichier YAML (500 questions au plus ; au-delà de 100 questions, le téléchargement est une archive zip découpée en parties). Utile pour les sauvegardes ou pour travailler les questions avec un assistant IA. Le fichier YAML indique aussi la **difficulté** de chaque question (*Facile*, *Moyenne* ou *Difficile*).
 - **Imprimer les questions sélectionnées** — génère un PDF des questions affichées dans le tableau, c'est-à-dire la page courante de la liste filtrée (100 questions au maximum).
 - **Exporter vers Excel** — voir [Exporter vers Excel](#exporter-vers-excel).
+
+
+## Actions sur la sélection {#actions-sur-la-selection}
+
+Le menu **Actions sur la sélection** de la barre d'actions est affiché aux administrateurs autorisés à modifier les questions des autres auteurs. Ses actions portent sur **toutes les questions de la liste filtrée** — toutes pages confondues, et non sur des lignes cochées : filtrez toujours la liste avant de les lancer.
+
+- **Déverrouiller** — après confirmation, déverrouille les questions de la liste filtrée qui sont au statut *Production*, comme le fait le déverrouillage d'une question depuis l'éditeur. Les questions qui ne sont pas en Production sont ignorées. L'action est refusée si la liste filtrée compte plus de 500 questions.
+- **Supprimer** — supprime les questions de la liste filtrée, après le message de confirmation « Voulez-vous réellement supprimer les questions sélectionnées ? Cette action est irréversible. ». L'action est refusée si la liste filtrée compte plus de 500 questions. Une fenêtre indique ensuite le résultat question par question : une question qui ne peut pas être supprimée (par exemple parce qu'elle figure dans la liste fixe de questions d'un test) est signalée et conservée.
+
+> ⚠️ **Suppression irréversible** — Vérifiez le nombre de questions indiqué dans le titre de la page avant de confirmer : c'est l'ensemble de ces questions qui sera supprimé.
 
 
 ## Importer des questions {#importer-des-questions}
@@ -149,12 +162,14 @@ L'import permet de créer plusieurs questions en une seule opération.
 
 > 💡 **Fichiers YAML** — Activez **Fichier YML** dans la fenêtre pour importer un document YAML au lieu d'un fichier Excel, par exemple produit avec un assistant IA suivant le format de question de la plateforme. L'importateur YAML gère tous les types de réponse. Si le document indique une difficulté, elle est appliquée au champ **Difficulté** de la question — uniquement si la question n'est pas calibrée ; la difficulté d'une question calibrée n'est jamais modifiée par un import. Une question déjà en *Production* ne peut pas être écrasée par un import.
 
-Toutes les questions importées démarrent au statut **En rédaction**.
+> 💡 **Mettre à jour des questions existantes** — Un document YAML peut être déclaré en mode mise à jour : au lieu de créer des questions, l'import réécrit alors les questions existantes désignées par leur identifiant unique, tel qu'il figure dans un fichier obtenu avec **Exporter en YML**. Le sujet, la langue et le type de réponse doivent correspondre à ceux de la question ; son statut est conservé.
+
+Toutes les questions créées par un import démarrent au statut **En rédaction**.
 
 
 ## Exporter vers Excel {#exporter-vers-excel}
 
-Le bouton **Exporter vers Excel** de la barre d'actions génère un fichier `.xlsx` listant toutes les questions actuellement filtrées, avec leurs domaines. Pratique pour les audits de base, les revues éditoriales ou le partage avec des contributeurs externes.
+Le bouton **Exporter vers Excel** de la barre d'actions génère un fichier `.xlsx` listant les questions actuellement filtrées (2 000 lignes au maximum), avec leurs domaines. Pratique pour les audits de base, les revues éditoriales ou le partage avec des contributeurs externes.
 
 
 ## Prévisualiser une question {#previsualiser-une-question}

@@ -12,7 +12,7 @@ Accédez à la page via le menu **Catégories → Domaines**.
 
 Le tableau liste tous les domaines définis, avec leur **identifiant**, leur **nom**, le ou les **sujets** auxquels ils sont rattachés, leur **parent** (le cas échéant) et leur **niveau hiérarchique** (1, 2 ou 3).
 
-> 💡 **Qui voit quels domaines ?** — Un administrateur principal voit tous les domaines. Les autres administrateurs ne voient que les domaines dont le domaine principal est associé à au moins un sujet sur lequel ils sont habilités : un domaine qui n'est encore associé à aucun sujet n'apparaît donc pas dans leur liste.
+> 💡 **Qui voit quels domaines ?** — Les administrateurs qui disposent du privilège de voir **tous** les sujets voient tous les domaines. Les autres administrateurs ne voient que les domaines dont le domaine principal est associé à au moins un sujet sur lequel ils sont habilités : un domaine qui n'est encore associé à aucun sujet n'apparaît donc pas dans leur liste.
 
 
 ## Hiérarchie des domaines {#hierarchie-des-domaines}
@@ -52,7 +52,7 @@ La création se fait en deux étapes : une fenêtre pour choisir le rattachement
 
 6. Cliquez sur **Enregistrer**. Le domaine est créé au bon niveau, avec le bon parent, et vous arrivez sur sa fiche d'édition.
 
-> 💡 **Sélecteurs et filtre de la liste** — Les sélecteurs de parent ne proposent que les domaines correspondant au filtre **Famille de sujets** sélectionné dans la liste. Laissez ce filtre sur sa valeur par défaut pour voir tous les domaines.
+> 💡 **Sélecteurs et filtre de la liste** — Lorsqu'un sujet est sélectionné dans le filtre **Sujet** de la liste, les sélecteurs de parent ne proposent que les domaines associés à ce sujet. Laissez ce filtre sur *Tous les sujets* pour voir tous les domaines.
 
 ### Étape 2 — Fiche d'édition
 
@@ -119,7 +119,7 @@ Sur la fiche d'un domaine, le bouton **Afficher les questions associées à ce d
 Le panneau **Filtres** propose :
 
 - **Rechercher** — texte libre sur l'identifiant ou le nom du domaine, ou sur le nom d'un sujet associé.
-- **Famille de sujets** — regroupement technique des sujets. Sur votre plateforme, tous les sujets appartiennent à la même famille : ce filtre peut rester sur sa valeur par défaut.
+- **Sujet** — restreint la liste aux domaines associés au sujet choisi (valeur par défaut : *Tous les sujets*) ; saisissez quelques lettres dans le champ pour retrouver un sujet. Ce filtre restreint aussi les sélecteurs de parent de la fenêtre de création — voir [Créer un domaine](#creer-un-domaine).
 
 Le tri est disponible en cliquant sur l'en-tête des colonnes, à l'exception de **Sujets associés**.
 

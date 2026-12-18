@@ -52,7 +52,9 @@ Une fois les filtres appliqués, le tableau de bord affiche :
 - **Statut des tests** — la répartition des tests de la sélection **inscrits ou terminés sur la période** entre *à passer*, *commencés*, *terminés* et *en attente de notation*.
 - **Répartition des scores** — la distribution des tests terminés par niveau de score (par exemple Initial, Basique, Opérationnel, Avancé, Expert pour les évaluations Tosa).
 
-Selon l'évaluation et les options de votre compte, des blocs supplémentaires peuvent apparaître : un graphique **Invitations et relances** (candidats invités sans relance, candidats relancés, candidats non invités, d'après les emails envoyés durant la période) et un tableau **Taux de réussite par question**.
+Le graphique **Invitations et relances**, à côté du Top 10, répartit les candidats entre invités sans relance, relancés et non invités, d'après les emails envoyés durant la période.
+
+Lorsque la période dépasse un mois — c'est le cas de la période par défaut —, le graphique **Tests terminés par mois** s'affiche sur toute la largeur, entre les packs et les cartes de métriques.
 
 
 ## Top 10 des candidats {#top-10-des-candidats}

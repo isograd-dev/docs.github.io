@@ -70,11 +70,15 @@ La page d'édition propose cinq onglets. Un message d'aide en haut rappelle que 
 - **A une accessibilité augmentée** — variante de l'interface destinée aux candidats malvoyants.
 - **Sélection de questions** — la liste des questions du test, voir [Sélectionner les questions](#selection-des-questions).
 - **Nombre de questions** — pour un test *aléatoire* uniquement : combien de questions chaque candidat reçoit, tirées au hasard dans la liste sélectionnée (1 000 au maximum).
-- **Type de résultat** — obligatoire ; comment le score est calculé et présenté (par exemple nombre de bonnes réponses ou pourcentage).
+- **Type de résultat** — obligatoire ; comment le score est calculé et présenté (par exemple nombre de bonnes réponses ou pourcentage). Sur un test déjà passé par des candidats, son changement demande une confirmation (voir l'encadré ci-dessous).
+- **Nombre minimum de bonnes réponses pour réussir** ou **Nombre minimum de points pour réussir** — le seuil de réussite du test, proposé selon le type de résultat : le premier pour un résultat en nombre de bonnes réponses, le second pour un résultat en somme de points.
+- **Nombre de décimales du score** — de 0 à 4 ; proposé pour les types de résultat dont le score peut comporter des décimales (moyenne, somme de points…).
 - **Navigation entre les questions** — pour un test *ordonné* uniquement : permet au candidat d'aller et venir entre les questions au lieu d'y répondre dans l'ordre. Cette option est incompatible avec les questions de manipulation dans une application : elle ne peut pas être activée si le test en contient, et le sélecteur refuse d'en ajouter tant qu'elle est active.
 - **Afficher la liste des questions** — pour un test *ordonné* uniquement : affiche au candidat le titre des questions après l'écran d'introduction.
 - **Afficher le bouton « Abandonner la question »** — permet au candidat de passer une question. Activé par défaut.
 - **Afficher le bouton permettant de lire la question** — synthèse vocale de l'énoncé. Activé par défaut.
+
+> ⚠️ **Changer le type de résultat d'un test déjà passé** — Si des candidats ont déjà terminé ce test, l'enregistrement d'un nouveau **Type de résultat** ouvre une demande de confirmation qui indique le nombre de tests concernés. Si le nouveau type utilise un autre mode de notation, **les scores de tous ces tests sont recalculés** dans les minutes qui suivent, et leurs rapports et analyses IA sont supprimés puis régénérés à la prochaine demande. Sinon les scores ne changent pas : seuls les rapports déjà générés sont supprimés, puis régénérés avec le nouveau type de résultat à la prochaine demande. Si vous refusez, rien n'est enregistré et le message « Enregistrement annulé : le type de résultat n'a pas été modifié. » s'affiche.
 
 ### Sélectionner les questions {#selection-des-questions}
 
@@ -127,8 +131,8 @@ Sa page d'édition diffère de celle d'un test à l'écran.
 - **Score maximal** — obligatoire, nombre entier supérieur à 0.
 - **Ce que le correcteur voit de l'autre correcteur** — **Sa note uniquement** (par défaut), **Sa note et sa correction complète (grille, commentaires, annotations)** ou **Rien**. En double correction, rien n'est visible avant que toutes les copies du binôme soient notées ; et si la copie appartient à une campagne de correction qui ne laisse voir que la note finale, cette règle de la campagne s'applique une fois la note arrêtée. Voir [Noter en binôme](/ai/fr/grading/#noter-en-binome).
 - **Type d'examen** — deux tuiles :
-    - **Créer un examen à partir d'une ou plusieurs questions de la base** (notées automatiquement ou manuellement) — choix par défaut.
-    - **Utiliser uniquement une grille de notation sur des copies scannées**.
+    - **Mon examen utilise une ou plusieurs questions de la base (notées automatiquement ou manuellement)** — choix par défaut.
+    - **Je veux uniquement utiliser une grille de notation sur des copies scannées que je noterai manuellement (éventuellement en demandant une pré-notation par l'IA)**.
 
 ### Examen composé de questions de la base
 
@@ -156,12 +160,12 @@ Deux boutons d'en-tête remplacent ceux d'un test à l'écran :
 
 ### Copies scannées notées avec une grille
 
-Avec la tuile **grille de notation sur des copies scannées**, l'examen est lié à **une seule question à correction manuelle** de votre base, dont la grille sert à noter chaque copie. Les onglets *Mise en page* et *Contenu additionnel à imprimer* disparaissent, et le bloc **Grille utilisée pour l'examen** propose deux tuiles :
+Avec la seconde tuile (grille de notation sur des copies scannées), l'examen est lié à **une seule question à correction manuelle** de votre base, dont la grille sert à noter chaque copie. Les onglets *Mise en page* et *Contenu additionnel à imprimer* disparaissent, et le bloc **Grille utilisée pour l'examen** propose deux tuiles :
 
-- **Utiliser la grille de notation d'un examen existant** — choisissez un sujet, puis cliquez sur la question à correction manuelle voulue. Seules les questions à correction manuelle sont proposées.
-- **Créer une grille de notation** — choisissez le sujet, saisissez un **titre** (obligatoire), éventuellement l'**énoncé** imprimé en tête de copie, puis définissez les **critères de notation** (au moins un). Le score maximal affiché est la somme des poids des critères. **Créer la grille** crée dans votre base une question à correction manuelle (dépôt d'une copie PDF) et la lie à l'examen.
+- **Je veux utiliser la grille de notation d'un examen existant** — choisissez un sujet, puis cliquez sur la question à correction manuelle voulue. Seules les questions à correction manuelle sont proposées.
+- **Je veux créer une grille de notation** — dans la fenêtre **Créer une grille de notation**, choisissez le sujet, saisissez un **titre** (obligatoire), éventuellement l'**énoncé** imprimé en tête de copie, puis définissez les **critères de notation** (au moins un). Le score maximal affiché est la somme des poids des critères. **Créer la grille** crée dans votre base une question à correction manuelle (dépôt d'une copie PDF) et la lie à l'examen.
 
-Une fois la question choisie, un résumé affiche son identifiant, son titre et son score maximal, avec un lien **Modifier la question** qui l'ouvre dans l'[éditeur de questions](/ai/fr/question-module/question-editor/). Le **Score maximal** de l'examen reprend alors celui de la question et n'est plus modifiable.
+Une fois la question choisie, un résumé affiche son identifiant, son titre et son score maximal, avec un lien **Modifier la question** qui l'ouvre dans l'[éditeur de questions](/ai/fr/question-module/question-editor/). Le **Score maximal** de l'examen reprend alors celui de la question et n'est plus modifiable. La tuile de création est alors grisée : pour remplacer la grille, utilisez les boutons du résumé, **Changer de question** (une autre question à correction manuelle de votre base) ou **Créer une nouvelle grille**.
 
 > ⚠️ **Enregistrez l'examen** — Le lien entre l'examen et sa grille n'est conservé qu'après avoir cliqué sur **Enregistrer**. L'enregistrement est refusé si l'examen n'est pas lié à exactement une question à correction manuelle avec dépôt d'un fichier unique.
 
