@@ -21,6 +21,7 @@ Le menu de gauche du module Questions comporte les entrées suivantes :
 | **Catégories** | Sous-menus **Jeux de questions** et **Domaines**. |
 | **Aides visuelles** | Images et documents de référence partagés entre les questions. |
 | **Tests** | La liste des tests construits à partir de vos questions. Affiché aux administrateurs disposant du privilège de lecture des tests. |
+| **Vidéos d'introduction** | Les vidéos présentées aux candidats sur l'écran de début d'un test. Affiché à l'administrateur principal. |
 | **Système** | **Sélectionner une IA** — choix du modèle d'IA utilisé par les fonctions d'assistance. Proposé uniquement lorsque les fonctions d'IA sont activées sur votre compte. |
 
 ## Architecture du contenu
@@ -34,5 +35,6 @@ La plateforme organise le contenu d'évaluation en plusieurs niveaux imbriqués 
 - **Aides visuelles** — images et documents réutilisables d'une question à l'autre.
 - **Échelles de réponse** — listes d'options de réponse réutilisables (Likert, fréquence, etc.).
 - **Tests** — assemblent les questions en un livrable que les candidats peuvent passer.
+- **Vidéos d'introduction** — vidéos présentées au candidat avant la première question d'un test.
 
 > 💡 **Par où commencer ?** — Si vous découvrez l'outil, commencez par le chapitre **[Sujets](/ai/fr/question-module/subjects/)** : c'est la porte d'entrée à toute la chaîne de contenu.

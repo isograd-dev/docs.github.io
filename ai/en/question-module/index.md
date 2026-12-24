@@ -21,6 +21,7 @@ The left menu of the Question Module has the following entries:
 | **Tags** | Submenu **Item sets** and **Domains**. |
 | **Visual aids** | Images and reference documents shared between questions. |
 | **Tests** | The list of tests built from your questions. Shown to administrators holding the test-reading privilege. |
+| **Intro videos** | The videos shown to candidates on the introduction screen of a test. Shown to the main administrator. |
 | **System** | **Select an AI** — choose the AI model used by the assistance features. Offered only when AI features are enabled on your account. |
 
 > 💡 **Interface wording** — On the English interface, questions are called **items** ("Item management", "Item sets"). This manual uses the word *question* throughout.
@@ -36,5 +37,6 @@ The platform organises assessment content into several nested layers:
 - **Visual aids** — images and documents reusable from one question to another.
 - **Answer scales** — reusable lists of answer options (Likert, frequency, etc.).
 - **Tests** — assemble questions into a deliverable that candidates can take.
+- **Intro videos** — videos presented to the candidate before the first question of a test.
 
 > 💡 **Where to start?** — If you are new to the tool, begin with the **[Subjects](/ai/en/question-module/subjects/)** chapter: it is the gateway to the entire content chain.

@@ -88,6 +88,26 @@
     - title: Export the list
       anchor: export-the-list
 
+- title: Intro videos
+  url: /ai/en/question-module/intro-videos/
+  sections:
+    - title: Add a video
+      anchor: add-a-video
+    - title: File format
+      anchor: file-format
+    - title: Replace or remove the file
+      anchor: replace-or-remove-the-file
+    - title: Associate a video with a test
+      anchor: associate-with-a-test
+    - title: What the candidate sees
+      anchor: what-the-candidate-sees
+    - title: Filters
+      anchor: filters
+    - title: Delete a video
+      anchor: delete-a-video
+    - title: Best practices
+      anchor: best-practices
+
 - title: Answer scales
   url: /ai/en/question-module/answer-scales/
   sections:

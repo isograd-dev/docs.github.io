@@ -56,7 +56,7 @@ La page d'édition propose cinq onglets. Un message d'aide en haut rappelle que 
 |---|---|
 | **Caractéristiques générales** | Tout ce qui définit le test : statut, nom et description, ordre des questions, sélection des questions, options côté candidat. |
 | **Gestion du temps** | La durée allouée. |
-| **Écrans de début et de fin** | Les textes d'introduction et de fin affichés au candidat. |
+| **Écrans de début et de fin** | La vidéo d'introduction et les textes d'introduction et de fin affichés au candidat. |
 | **Prompt d'analyse IA** | Les consignes pour l'analyse IA du résultat d'un candidat. |
 | **Statistiques** | Graphiques d'utilisation et d'avis des candidats, calcul de la fiabilité du test. |
 
@@ -97,6 +97,7 @@ De retour sur la fiche, le tableau des questions récapitule la sélection ; l'i
 
 ### Onglet « Écrans de début et de fin »
 
+- **Vidéo d'introduction** — une vidéo lue sur l'écran de début, choisie parmi les vidéos de la langue du test déposées dans le module **[Vidéos d'introduction](/ai/fr/question-module/intro-videos/)** ; le bouton œil à côté de la liste lit la vidéo sélectionnée. **Pas de vidéo d'introduction** par défaut.
 - **Message de début** — message affiché avant la première question.
 - **Message de fin** — message affiché à la fin du test. Un texte par défaut est proposé à la création du test.
 

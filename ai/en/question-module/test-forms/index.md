@@ -56,7 +56,7 @@ The edit page offers five tabs. A help message at the top reminds you that the t
 |---|---|
 | **Main Details** | Everything that defines the test: status, name and description, question order, question selection, candidate-side options. |
 | **Time Management** | The allotted time. |
-| **Initial and Final Screens** | The intro and feedback texts shown to the candidate. |
+| **Initial and Final Screens** | The introduction video and the intro and feedback texts shown to the candidate. |
 | **AI Analysis Prompt** | The instructions for the AI analysis of a candidate's result. |
 | **Statistics** | Usage and candidate-opinion charts, reliability computation. |
 
@@ -97,6 +97,7 @@ Back on the form, the question table summarises the selection; the eye icon of e
 
 ### "Initial and Final Screens" tab
 
+- **Introduction video** — a video played on the introduction screen, chosen among the videos of the test's language uploaded in the **[Intro videos](/ai/en/question-module/intro-videos/)** module; the eye button next to the list plays the selected video. **No video introduction** by default.
 - **Intro screen text** — message shown before the first question.
 - **Feedback text** — message shown when the test is over. A default text is proposed when the test is created.
 

@@ -1,0 +1,26 @@
+{
+  "chapter": "question-module/intro-videos",
+  "generated_at": "2026-12-24T09:53:02.286Z",
+  "base_url": "https://pedagogy.isograd.com",
+  "captures": [
+    {
+      "name": "01-liste-videos.png",
+      "caption": "Page \"Vidéos d'introduction\" — tableau ID / Description / Langue, boutons \"Ajouter une vidéo\" et \"Exporter vers Excel\", filtres recherche et langue.",
+      "kind": "viewport-1440x720",
+      "url": "https://pedagogy.isograd.com/introvideos/AdminIntrovideosWithTable?filter_lan_id=-1"
+    },
+    {
+      "name": "02-modal-creation.png",
+      "caption": "Fenêtre \"Ajouter une vidéo\" — choix de la langue de la vidéo.",
+      "kind": "element",
+      "selector": ".modal.show .modal-content",
+      "url": "https://pedagogy.isograd.com/introvideos/AdminIntrovideosWithTable?filter_lan_id=-1"
+    },
+    {
+      "name": "03-fiche-video.png",
+      "caption": "Fiche d'une vidéo sans fichier — carte Détails (langue, description) et carte \"Fichier vidéo\" avec la zone de dépôt MP4.",
+      "kind": "viewport-1440x720",
+      "url": "https://pedagogy.isograd.com/introvideos/IntroVideoUpdate?int_vid_id=261"
+    }
+  ]
+}

@@ -1,68 +1,68 @@
 {
   "chapter": "question-module/question-editor",
-  "generated_at": "2026-11-23T14:48:21.734Z",
+  "generated_at": "2026-12-24T09:43:37.917Z",
   "base_url": "https://pedagogy.isograd.com",
   "captures": [
     {
       "name": "01-editeur-mcq.png",
       "caption": "Éditeur de question — vue d'ensemble (type QCM). Métadonnées, titre, classification, AI assist.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00038"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00005"
     },
     {
       "name": "02-bloc-illustration.png",
       "caption": "Bloc d'illustration — upload, texte alternatif, bouton de suppression.",
       "kind": "element",
       "selector": "#MediaEditor .mediatab-grid",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00038"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00005"
     },
     {
       "name": "04-editeur-drag-and-drop.png",
       "caption": "Type Drag-and-drop — édition des items à glisser et des zones cibles dans l'illustration.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00039"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00006"
     },
     {
       "name": "05-editeur-sortable.png",
       "caption": "Type Sortable — édition des items à ordonner. Le candidat doit les remettre dans l'ordre.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00040"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00007"
     },
     {
       "name": "06-editeur-link.png",
       "caption": "Type Link — deux colonnes d'items à apparier par paires correctes.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00041"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00008"
     },
     {
       "name": "07-editeur-click-in-area.png",
       "caption": "Type Click in area — édition des zones cliquables sur une image cible.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00042"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00009"
     },
     {
       "name": "08-editeur-manual-marking.png",
       "caption": "Type Notation manuelle — type de réponse attendue (texte, audio, vidéo, fichier) et détails des soumissions.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00043"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00010"
     },
     {
       "name": "09-editeur-multi-input.png",
       "caption": "Type Texte avec champs — zones de réponse insérées dans le texte et réponses attendues pour chacune.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00044"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00011"
     },
     {
       "name": "10-editeur-text-with-select.png",
       "caption": "Type Texte avec sélection — édition des listes déroulantes intégrées au texte de la question.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00045"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00012"
     },
     {
       "name": "12-editeur-upload-ia.png",
       "caption": "Type Upload avec notation IA — formats acceptés, prompt d'analyse pour l'IA, mode de notation.",
       "kind": "viewport-1440x720",
-      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=S529QFR00046"
+      "url": "https://pedagogy.isograd.com/questions/QuestionUpdate?que_str_id=XL365FR00013"
     }
   ]
 }

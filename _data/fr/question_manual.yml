@@ -88,6 +88,26 @@
     - title: Exporter la liste
       anchor: exporter-la-liste
 
+- title: Vidéos d'introduction
+  url: /ai/fr/question-module/intro-videos/
+  sections:
+    - title: Ajouter une vidéo
+      anchor: ajouter-une-video
+    - title: Format du fichier
+      anchor: format-du-fichier
+    - title: Remplacer ou retirer le fichier
+      anchor: remplacer-ou-retirer-le-fichier
+    - title: Associer une vidéo à un test
+      anchor: associer-a-un-test
+    - title: Ce que voit le candidat
+      anchor: ce-que-voit-le-candidat
+    - title: Filtres
+      anchor: filtres
+    - title: Supprimer une vidéo
+      anchor: supprimer-une-video
+    - title: Bonnes pratiques
+      anchor: bonnes-pratiques
+
 - title: Échelles de réponse
   url: /ai/fr/question-module/answer-scales/
   sections:
